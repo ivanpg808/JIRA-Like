@@ -6,8 +6,8 @@ Tablero de tareas tipo JIRA para organizar el TFG (aplicación bancaria).
 
 - **Tablero kanban** con cuatro columnas: Por hacer, En curso, En revisión y Hecho. Las tareas se mueven arrastrándolas o con las flechas ← →.
 - **Tareas** con clave (TFG-1, TFG-2…), tipo, prioridad, epic, sprint, fecha límite, puntos y etiquetas. Las vencidas se marcan en rojo y el borrado se puede deshacer.
-- **Sprints** con progreso, puntos completados y días restantes.
-- **Backlog y sprints**: tareas agrupadas por sprint, progreso por epic (Memoria, Análisis, Diseño, Desarrollo, Pruebas) y alta de sprints nuevos.
+- **Sprints** con progreso, puntos completados, días restantes e hitos de entrega (el próximo hito aparece arriba).
+- **Backlog y sprints**: tareas agrupadas por sprint, progreso de los 16 epics del proyecto (EP-00 a EP-15) y alta de sprints nuevos con su hito.
 - **Buscador y filtros** por epic y prioridad.
 
 ## Cómo usarlo
