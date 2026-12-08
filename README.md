@@ -1,0 +1,18 @@
+# JIRA-Like
+
+Tablero de tareas tipo JIRA para organizar el TFG (aplicación bancaria).
+
+## Qué incluye
+
+- **Tablero kanban** con cuatro columnas: Por hacer, En curso, En revisión y Hecho. Las tareas se mueven arrastrándolas o con las flechas ← →.
+- **Tareas** con clave (TFG-1, TFG-2…), tipo, prioridad, epic, sprint, fecha límite, puntos y etiquetas. Las vencidas se marcan en rojo y el borrado se puede deshacer.
+- **Sprints** con progreso, puntos completados y días restantes.
+- **Backlog y sprints**: tareas agrupadas por sprint, progreso por epic (Memoria, Análisis, Diseño, Desarrollo, Pruebas) y alta de sprints nuevos.
+- **Buscador y filtros** por epic y prioridad.
+
+## Cómo usarlo
+
+Es un único archivo `index.html`, sin dependencias ni instalación. Ábrelo en el navegador.
+
+- Publicado como artifact de Claude, guarda los datos en su base de datos y se ven igual desde cualquier dispositivo.
+- Abierto fuera de Claude (en local o con GitHub Pages), funciona en modo sin conexión: los datos se guardan en el `localStorage` de cada navegador y arranca con unas tareas de ejemplo.
