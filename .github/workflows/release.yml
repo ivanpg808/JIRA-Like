@@ -1,0 +1,57 @@
+name: Release y GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-pages
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Crear release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="v1.0.${{ github.run_number }}"
+          FECHA="$(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M')"
+          MENSAJE="$(git log -1 --pretty=%s)"
+          zip -r "jira-like-${VERSION}.zip" index.html data README.md
+          gh release create "$VERSION" "jira-like-${VERSION}.zip" \
+            --title "$VERSION · $FECHA" \
+            --notes "$MENSAJE" \
+            --target "${{ github.sha }}"
+
+  pages:
+    needs: release
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Preparar la web
+        run: |
+          mkdir -p _site
+          cp -r index.html data _site/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

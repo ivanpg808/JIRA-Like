@@ -74,6 +74,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .toast.on{display:flex}.toast button{background:none;border:0;color:var(--red);font-weight:800}
 @media(max-width:700px){header{grid-template-columns:1fr}.acts{justify-content:flex-start}.board{grid-template-columns:repeat(4,85%)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.ro #newBtn,.ro .mv,.ro #sf,.ro #delBtn,.ro [data-dels],.ro .dlg .pri{display:none}.ro .card{cursor:default}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .12s}.card:hover{transform:translateY(-2px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -89,6 +90,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div>
   <div class="acts">
     <select id="sprintSel" class="btn" aria-label="Sprint"></select>
+    <button class="btn" id="pubBtn" hidden>Publicar en GitHub</button>
     <button class="btn pri" id="newBtn">+ Nueva tarea</button>
   </div>
 </header>
@@ -144,7 +146,9 @@ const epc=v=>(EP.find(e=>e[0]===v)||[,,'#888'])[2];
 const epo=()=>EP.map(e=>[e[0],(e[3]?e[3]+' · ':'')+e[1]]);
 const epCode=v=>{const e=EP.find(x=>x[0]===v);return e?(e[3]||e[1]):'Sin epic'};
 
-let tasks=[],sprints=[],db=null,mode='loading',editing=null,lastDel=null,cur=null;
+let tasks=[],sprints=[],db=null,mode='loading',editing=null,lastDel=null,cur=null,ro=false,mcp=null;
+const TRIG='trig_0144Lo2FzBS7cKjeibS1oi12',CCR='Claude Code Remote';
+const col=(c,i)=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:PAL[i%PAL.length];
 try{cur=localStorage.getItem('tfg-sprint')}catch(e){}
 
 /* ---------- guardado ---------- */
@@ -155,7 +159,9 @@ async function delTask(t){if(mode==='db'){try{await db.doc('tasks/'+t.id).delete
 async function putSprint(s){if(mode==='db'){try{await db.doc('sprints/'+s.id).set(s)}catch(e){flash('No se pudo guardar el sprint')}}else{sprints.push(s);saveLocal();render()}}
 async function delSprint(id){if(mode==='db'){for(const t of tasks.filter(t=>t.sprint===id))await putTask({...t,sprint:''});try{await db.doc('sprints/'+id).delete()}catch(e){}}else{tasks.forEach(t=>{if(t.sprint===id)t.sprint=''});sprints=sprints.filter(s=>s.id!==id);saveLocal();render()}}
 
-function useLocal(){if(mode!=='loading')return;mode='local';let d=null;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}
+async function useLocal(){if(mode!=='loading')return;mode='local';
+  try{const r=await fetch('data/board.json',{cache:'no-store'});if(r.ok){const b=await r.json();if(Array.isArray(b.tasks)){ro=true;tasks=b.tasks;sprints=Array.isArray(b.sprints)?b.sprints:[];if(Array.isArray(b.epics)&&b.epics.length)EP=b.epics.map((e,i)=>[String(e.id),String(e.name),col(e.color,i),String(e.code||'')]);document.body.classList.add('ro');$('note').textContent='Vista pública de solo lectura'+(b.publishedAt?' · publicada el '+new Date(b.publishedAt).toLocaleString('es-ES'):'');render();return}}}catch(e){}
+  if(mode!=='local')return;let d=null;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}
   tasks=d?.tasks||SEED_T.map(t=>({...t}));sprints=d?.sprints||SEED_S.map(s=>({...s}));
   $('note').textContent='Modo sin conexión: los cambios se guardan solo en este navegador.';render()}
 const timer=setTimeout(useLocal,10000);
@@ -163,7 +169,7 @@ const timer=setTimeout(useLocal,10000);
   if(!db){clearTimeout(timer);useLocal();return}
   let gotT=false,gotS=false;const ready=()=>{if(gotT&&gotS){clearTimeout(timer);if(mode==='loading'||mode==='local'){mode='db';$('note').textContent=''}render()}};
   db.collection('tasks').onSnapshot(s=>{tasks=s.docs.map(d=>({...d.data(),id:d.id}));gotT=true;ready()},e=>{clearTimeout(timer);useLocal()});
-  db.collection('epics').onSnapshot(s=>{const l=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.code||'').localeCompare(b.code||''));EP=l.length?l.map((e,i)=>[e.id,e.name,e.color||PAL[i%PAL.length],e.code||'']):DEF_EP;render()},e=>{});
+  db.collection('epics').onSnapshot(s=>{const l=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.code||'').localeCompare(b.code||''));EP=l.length?l.map((e,i)=>[e.id,e.name,col(e.color,i),e.code||'']):DEF_EP;render()},e=>{});
   db.collection('sprints').onSnapshot(s=>{sprints=s.docs.map(d=>({...d.data(),id:d.id}));gotS=true;ready()},e=>{});
 })();
 
@@ -222,7 +228,7 @@ function openForm(t){editing=t||null;$('dt').textContent=t?'TFG-'+t.key:'Nueva t
   $('i_labels').value=(v.labels||[]).join(', ');$('delBtn').style.visibility=t?'visible':'hidden';$('delBtn').textContent='Borrar';
   $('ov').classList.add('on');setTimeout(()=>$('i_title').focus(),0)}
 const close=()=>{$('ov').classList.remove('on');editing=null};
-$('form').addEventListener('submit',e=>{e.preventDefault();
+$('form').addEventListener('submit',e=>{e.preventDefault();if(ro){close();return}
   const t={...(editing||{id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:tasks.reduce((m,x)=>Math.max(m,+x.key||0),0)+1})};
   for(const k of['title','desc','type','prio','status','epic','sprint','due'])t[k]=$('i_'+k).value.trim();
   t.pts=+$('i_pts').value||0;t.labels=$('i_labels').value.split(',').map(s=>s.trim()).filter(Boolean);
@@ -237,6 +243,15 @@ $('undo').addEventListener('click',()=>{if(lastDel){putTask(lastDel);lastDel=nul
 
 /* ---------- eventos ---------- */
 $('newBtn').addEventListener('click',()=>openForm());
+(async()=>{try{mcp=await window.claude?.use('mcp')}catch(e){mcp=null}if(!mcp)return;
+  try{const l=await mcp.listTools(CCR);const s=(l.servers||[]).find(x=>x.server===CCR);if(s&&s.tools.some(t=>t.name==='fire_trigger'))$('pubBtn').hidden=false}catch(e){}})();
+const PUBERR={needs_reauth:'Vuelve a conectar Claude Code en claude.ai, Ajustes → Conectores.',server_not_connected:'Añade el conector de Claude Code en claude.ai, Ajustes → Conectores.',approval_required:'Hace falta tu permiso: pulsa Publicar otra vez y acepta.',not_in_manifest:'El permiso para publicar está desactivado en esta página.',blocked_by_policy:'Publicar no está disponible para tu cuenta.',server_unavailable:'No se sabe si se envió. Mira GitHub antes de volver a publicar.',upstream_error:'No se sabe si se envió. Mira GitHub antes de volver a publicar.'};
+$('pubBtn').addEventListener('click',async()=>{const b=$('pubBtn');if(b.disabled||!mcp)return;if(mode!=='db'){flash('Solo se puede publicar con el tablero conectado');return}
+  b.disabled=true;b.textContent='Publicando…';
+  const data={version:1,publishedAt:new Date().toISOString(),epics:EP.map(([id,name,color,code])=>({id,code,name,color})),sprints:sprintList(),tasks:[...tasks].sort((a,c)=>a.key-c.key).map(({updated,...t})=>t)};
+  try{await mcp.callTool(CCR,'fire_trigger',{trigger_id:TRIG,text:JSON.stringify(data)});flash('Enviado. En unos minutos estará en GitHub y en la web pública.')}
+  catch(e){flash(e&&e.code==='tool_error'?'Error al lanzar la publicación: '+(e.message||''):(PUBERR[e&&e.code]||'No se pudo publicar ('+((e&&e.code)||'error')+')'))}
+  finally{b.disabled=false;b.textContent='Publicar en GitHub'}});
 $('sprintSel').addEventListener('change',e=>{cur=e.target.value;try{localStorage.setItem('tfg-sprint',cur)}catch(x){}render()});
 for(const id of['q','fe','fp'])$(id).addEventListener('input',render);
 addEventListener('hashchange',render);
@@ -246,7 +261,7 @@ $('view').addEventListener('click',e=>{const o=e.target.closest('[data-open]');i
 $('view').addEventListener('submit',e=>{if(e.target.id!=='sf')return;e.preventDefault();
   const s={id:'s'+Date.now().toString(36),name:$('s_name').value.trim(),start:$('s_start').value,end:$('s_end').value,hito:$('s_hito').value.trim(),hitoDate:$('s_hd').value};if(s.end<s.start){flash('La fecha de fin es anterior al inicio');return}putSprint(s)});
 let dragId=null;
-$('view').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
+$('view').addEventListener('dragstart',e=>{if(ro)return;const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
 $('view').addEventListener('dragend',e=>{e.target.closest?.('.card')?.classList.remove('dragging');document.querySelectorAll('.col.over').forEach(c=>c.classList.remove('over'))});
 $('view').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
 $('view').addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();const t=tasks.find(x=>x.id===dragId);dragId=null;c.classList.remove('over');if(t&&t.status!==c.dataset.st)putTask({...t,status:c.dataset.st})});
