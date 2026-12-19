@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-08T20:45:00Z",
+  "publishedAt": "2026-12-19T10:30:00Z",
   "epics": [
     {
       "id": "ep00",
@@ -223,7 +223,7 @@
       "id": "t1",
       "key": 1,
       "title": "Repo y ramas",
-      "desc": "",
+      "desc": "Crear el repositorio del proyecto con la estrategia de ramas: main estable, develop y ramas feature/* por funcionalidad que entran por pull request.\nHecho cuando: el repo tiene README, .gitignore, licencia y protección de main (solo se fusiona por PR).",
       "type": "story",
       "epic": "ep00",
       "prio": "p2",
@@ -231,13 +231,15 @@
       "sprint": "sp00",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-CAL-02"
+      ]
     },
     {
       "id": "t2",
       "key": 2,
       "title": "Docker Compose back/front/Oracle Free",
-      "desc": "",
+      "desc": "Un docker-compose.yml que levanta backend, frontend y Oracle Database Free con un solo comando, con variables en .env y volumen persistente para la base de datos.\nHecho cuando: en una máquina limpia, `docker compose up` arranca los tres servicios y el backend conecta con Oracle.",
       "type": "story",
       "epic": "ep00",
       "prio": "p2",
@@ -245,13 +247,15 @@
       "sprint": "sp00",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-DES-01"
+      ]
     },
     {
       "id": "t3",
       "key": 3,
       "title": "Esqueleto Spring Modulith + Flyway",
-      "desc": "",
+      "desc": "Proyecto Spring Boot (Java 21) con Spring Modulith y los paquetes de módulos vacíos: usuarios, cuentas, tarjetas, transferencias, solicitudes, dashboard, ahorro, notificaciones y auditoria. Flyway con la primera migración.\nHecho cuando: arranca, aplica la migración V1 en Oracle y pasa el test de verificación de módulos de Spring Modulith.",
       "type": "story",
       "epic": "ep00",
       "prio": "p2",
@@ -259,13 +263,16 @@
       "sprint": "sp00",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-MAN-01",
+        "RNF-DAT-01"
+      ]
     },
     {
       "id": "t4",
       "key": 4,
       "title": "Esqueleto Angular",
-      "desc": "",
+      "desc": "Proyecto Angular + TypeScript con estructura por funcionalidades, enrutado, layout base responsive, cliente HTTP con interceptor para el JWT y la base de i18n.\nHecho cuando: se sirve desde Docker, muestra una pantalla de inicio y llama a un endpoint de salud del backend.",
       "type": "story",
       "epic": "ep00",
       "prio": "p2",
@@ -273,13 +280,15 @@
       "sprint": "sp00",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-USA-01"
+      ]
     },
     {
       "id": "t5",
       "key": 5,
       "title": "CI GitHub Actions",
-      "desc": "",
+      "desc": "Workflow de GitHub Actions que en cada PR compila backend y frontend, ejecuta los tests y genera el informe de cobertura JaCoCo.\nHecho cuando: un PR con un test roto queda en rojo y uno correcto en verde, con el informe JaCoCo como artefacto.",
       "type": "story",
       "epic": "ep00",
       "prio": "p2",
@@ -287,13 +296,16 @@
       "sprint": "sp00",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-CAL-02",
+        "RNF-CAL-01"
+      ]
     },
     {
       "id": "t6",
       "key": 6,
       "title": "Registro con DNI",
-      "desc": "",
+      "desc": "Formulario de registro con nombre, apellidos, DNI/NIE (formato y letra válidos), email único, teléfono y contraseña (BCrypt, mínimo 8 caracteres con mayúscula, minúscula y número). Sin verificación real de identidad.\nHecho cuando: DNI con letra incorrecta o email repetido se rechazan, y la contraseña se guarda cifrada.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -301,13 +313,17 @@
       "sprint": "sp01",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-01",
+        "RNF-SEG-01",
+        "CU-01"
+      ]
     },
     {
       "id": "t7",
       "key": 7,
       "title": "Activar 2FA TOTP",
-      "desc": "",
+      "desc": "Durante el registro se genera el secreto TOTP, se muestra el código QR y el usuario introduce el primer código de su app autenticadora. El secreto se guarda cifrado.\nHecho cuando: sin un código TOTP válido no se crea el usuario.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -315,13 +331,17 @@
       "sprint": "sp01",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-02",
+        "RNF-SEG-07",
+        "CU-01"
+      ]
     },
     {
       "id": "t8",
       "key": 8,
       "title": "Login JWT + refresco",
-      "desc": "",
+      "desc": "Login con DNI o email + contraseña y después código TOTP. Emite un JWT de acceso de 15 min y un token de refresco rotatorio que se revoca al cerrar sesión.\nHecho cuando: el flujo completo funciona desde Angular y un refresco revocado ya no sirve.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -329,13 +349,17 @@
       "sprint": "sp01",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-04",
+        "RNF-SEG-02",
+        "CU-02"
+      ]
     },
     {
       "id": "t9",
       "key": 9,
       "title": "Roles",
-      "desc": "",
+      "desc": "Roles CLIENTE y ADMIN (EMPLEADO preparado para el segundo bloque). Autorización por rol y por propiedad del recurso: un cliente solo ve lo suyo.\nHecho cuando: hay tests que devuelven 403 al acceder a recursos de otro cliente o a rutas de admin.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -343,13 +367,16 @@
       "sprint": "sp01",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-09",
+        "RNF-SEG-04"
+      ]
     },
     {
       "id": "t10",
       "key": 10,
       "title": "Bloqueo tras 5 intentos",
-      "desc": "",
+      "desc": "Contar los intentos fallidos de login y bloquear la cuenta al 5.º. Solo un administrador la puede desbloquear (eso se hace en S9).\nHecho cuando: el 5.º fallo bloquea y un usuario bloqueado no entra aunque ponga bien la contraseña.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -357,13 +384,17 @@
       "sprint": "sp01",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-05",
+        "RNF-SEG-06",
+        "CU-02"
+      ]
     },
     {
       "id": "t11",
       "key": 11,
       "title": "Perfil y contraseña",
-      "desc": "",
+      "desc": "El cliente edita email, teléfono y dirección, y cambia la contraseña indicando la actual y un código TOTP. Incluye guardar preferencias de idioma, tema y accesibilidad.\nHecho cuando: los cambios se guardan y el cambio de contraseña sin TOTP válido se rechaza.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -371,13 +402,18 @@
       "sprint": "sp02",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-07",
+        "RF-USR-08",
+        "RF-USR-10",
+        "CU-03"
+      ]
     },
     {
       "id": "t12",
       "key": 12,
       "title": "Cierre por inactividad 5 min",
-      "desc": "",
+      "desc": "Cerrar la sesión tras 5 minutos sin actividad, con un aviso de 30 segundos antes para poder seguir.\nHecho cuando: sin tocar nada la sesión se cierra y el token deja de valer; si se pulsa \"seguir\" en el aviso, continúa.",
       "type": "story",
       "epic": "ep01",
       "prio": "p2",
@@ -385,13 +421,15 @@
       "sprint": "sp02",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-06"
+      ]
     },
     {
       "id": "t13",
       "key": 13,
       "title": "IBAN válido",
-      "desc": "",
+      "desc": "Generar IBAN españoles simulados con dígitos de control correctos (ISO 13616, módulo 97) y un validador reutilizable para transferencias.\nHecho cuando: tests unitarios con IBAN válidos e inválidos pasan.",
       "type": "story",
       "epic": "ep02",
       "prio": "p2",
@@ -399,13 +437,15 @@
       "sprint": "sp02",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-CTA-01"
+      ]
     },
     {
       "id": "t14",
       "key": 14,
       "title": "Alta automática digital + ahorro",
-      "desc": "",
+      "desc": "Al terminar el registro se crean automáticamente la cuenta digital (principal) y la cuenta de ahorro, en EUR y con saldo 0. La de ahorro solo mueve dinero con la principal y sus tarjetas.\nHecho cuando: tras registrarse existen las dos cuentas con IBAN válido y la de ahorro rechaza otros destinos.",
       "type": "story",
       "epic": "ep02",
       "prio": "p2",
@@ -413,13 +453,18 @@
       "sprint": "sp02",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-USR-03",
+        "RF-CTA-02",
+        "RF-CTA-04",
+        "RN-CTA-04"
+      ]
     },
     {
       "id": "t15",
       "key": 15,
       "title": "Movimientos con filtros",
-      "desc": "",
+      "desc": "Pantalla de cuentas con saldo disponible y lista de movimientos filtrable por fechas, importe, tipo y categoría, con paginación.\nHecho cuando: los filtros combinados devuelven lo correcto y un cliente no puede ver movimientos de otro.",
       "type": "story",
       "epic": "ep02",
       "prio": "p2",
@@ -427,13 +472,16 @@
       "sprint": "sp02",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-CTA-03",
+        "CU-04"
+      ]
     },
     {
       "id": "t16",
       "key": 16,
       "title": "Auditoría de dinero",
-      "desc": "",
+      "desc": "Registro inmutable de toda operación de dinero: quién, qué, cuándo, importe e IP. Se escribe en la misma transacción que la operación.\nHecho cuando: cada movimiento genera su entrada de auditoría y no hay forma de editarla ni borrarla desde la aplicación.",
       "type": "story",
       "epic": "ep09",
       "prio": "p2",
@@ -441,13 +489,15 @@
       "sprint": "sp02",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-SEG-05"
+      ]
     },
     {
       "id": "t17",
       "key": 17,
       "title": "Tarjetas por tipo y Luhn",
-      "desc": "",
+      "desc": "Alta de tarjetas de débito, crédito, prepago, digital y desechable respetando el máximo por cuenta. Número con dígito Luhn, caducidad, CVV y PIN (PIN y CVV cifrados).\nHecho cuando: no se puede crear una segunda tarjeta del mismo tipo en una cuenta y los números pasan la validación Luhn.",
       "type": "story",
       "epic": "ep03",
       "prio": "p2",
@@ -455,13 +505,18 @@
       "sprint": "sp03",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TAR-01",
+        "RF-TAR-02",
+        "RN-TAR-01",
+        "RNF-SEG-07"
+      ]
     },
     {
       "id": "t18",
       "key": 18,
       "title": "Bloqueo y límites",
-      "desc": "",
+      "desc": "Bloquear y desbloquear una tarjeta al momento y cambiar sus límites (diario de compra, cajero y online) dentro del máximo permitido. Ver los gastos de cada tarjeta.\nHecho cuando: una tarjeta bloqueada rechaza pagos y un límite por encima del máximo no se guarda.",
       "type": "story",
       "epic": "ep03",
       "prio": "p2",
@@ -469,13 +524,18 @@
       "sprint": "sp03",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TAR-03",
+        "RF-TAR-04",
+        "RF-TAR-06",
+        "CU-08"
+      ]
     },
     {
       "id": "t19",
       "key": 19,
       "title": "Ver PIN/CVV con TOTP",
-      "desc": "",
+      "desc": "Mostrar el PIN y el CVV solo después de confirmar con un código TOTP, durante unos segundos.\nHecho cuando: sin TOTP válido no se muestran, y nunca viajan en claro en listados.",
       "type": "story",
       "epic": "ep03",
       "prio": "p2",
@@ -483,13 +543,16 @@
       "sprint": "sp03",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TAR-05",
+        "CU-08"
+      ]
     },
     {
       "id": "t20",
       "key": 20,
       "title": "Crédito y liquidación mensual",
-      "desc": "",
+      "desc": "Tarjeta de crédito con límite asignado y saldo dispuesto. El día 1 de cada mes, el proceso mensual carga lo dispuesto en la cuenta asociada.\nHecho cuando: tras ejecutar la liquidación, la cuenta baja lo dispuesto, la tarjeta vuelve a 0 y reejecutarla no duplica el cargo.",
       "type": "story",
       "epic": "ep03",
       "prio": "p2",
@@ -497,13 +560,16 @@
       "sprint": "sp03",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TAR-07",
+        "RN-TAR-02"
+      ]
     },
     {
       "id": "t21",
       "key": 21,
       "title": "Prepago y desechable",
-      "desc": "",
+      "desc": "Prepago: se recarga desde la cuenta y solo gasta su saldo. Desechable: se genera bajo demanda, admite un único pago y después se elimina.\nHecho cuando: la prepago rechaza pagos sin saldo y la desechable desaparece tras el primer pago.",
       "type": "story",
       "epic": "ep03",
       "prio": "p2",
@@ -511,13 +577,16 @@
       "sprint": "sp03",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TAR-08",
+        "RF-TAR-09"
+      ]
     },
     {
       "id": "t22",
       "key": 22,
       "title": "Puerto pasarela + simulador de compras",
-      "desc": "",
+      "desc": "Interfaz (puerto) de pasarela de pagos con un adaptador simulado, y la pantalla de simulador de compras: comercio, categoría, importe y tarjeta. Comprueba estado, límites y saldo, registra el movimiento categorizado y notifica.\nHecho cuando: un pago correcto crea el movimiento; tarjeta bloqueada o límite superado devuelven rechazo sin movimiento.",
       "type": "story",
       "epic": "ep03",
       "prio": "p2",
@@ -525,13 +594,17 @@
       "sprint": "sp03",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TAR-10",
+        "RNF-MAN-02",
+        "CU-09"
+      ]
     },
     {
       "id": "t23",
       "key": 23,
       "title": "Transferencia interna y a IBAN",
-      "desc": "",
+      "desc": "Transferencias entre cuentas propias, a otros clientes del banco y a IBAN externos simulados (validando el IBAN). Operación transaccional e idempotente.\nHecho cuando: el saldo nunca queda negativo, un IBAN inválido se rechaza y la operación queda en auditoría.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -539,13 +612,18 @@
       "sprint": "sp04",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-01",
+        "RF-TRF-02",
+        "RNF-INT-01",
+        "CU-10"
+      ]
     },
     {
       "id": "t24",
       "key": 24,
       "title": "Inmediata vs estándar + cancelar",
-      "desc": "",
+      "desc": "Modalidad inmediata (al momento e irrevocable) y estándar (queda PROGRAMADA para el siguiente día hábil y se puede cancelar hasta las 15:00 del día anterior).\nHecho cuando: una estándar se cancela antes del corte y no después, y una inmediata no se puede cancelar.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -553,13 +631,18 @@
       "sprint": "sp04",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-03",
+        "RF-TRF-04",
+        "RN-TRF-01",
+        "RN-TRF-02"
+      ]
     },
     {
       "id": "t25",
       "key": 25,
       "title": "Límite diario 3.000 €",
-      "desc": "",
+      "desc": "Límite diario de transferencias de 3.000 € por defecto, editable por el cliente hasta 10.000 €. Los valores se leen de configuración.\nHecho cuando: superar el límite del día se rechaza y no se puede fijar más de 10.000 €.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -567,13 +650,16 @@
       "sprint": "sp04",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-07",
+        "RN-TRF-03"
+      ]
     },
     {
       "id": "t26",
       "key": 26,
       "title": "TOTP ≥500 € y externos",
-      "desc": "",
+      "desc": "Pedir código TOTP cuando el importe es de 500 € o más, o el destino es externo y no confiable.\nHecho cuando: una transferencia de 600 € o a un IBAN externo no confiable no se ejecuta sin TOTP válido.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -581,13 +667,16 @@
       "sprint": "sp04",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-08",
+        "RN-TRF-04"
+      ]
     },
     {
       "id": "t27",
       "key": 27,
       "title": "Beneficiarios confiables",
-      "desc": "",
+      "desc": "Gestión de beneficiarios: alta, edición, baja y marca de confiable (marcarlo exige TOTP). A un beneficiario confiable no se le pide TOTP por destino externo.\nHecho cuando: marcar como confiable sin TOTP falla y una transferencia a un confiable no pide TOTP por ser externa.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -595,13 +684,15 @@
       "sprint": "sp04",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-09"
+      ]
     },
     {
       "id": "t28",
       "key": 28,
       "title": "Proceso diario",
-      "desc": "",
+      "desc": "Proceso programado diario que ejecuta las transferencias estándar y programadas del día hábil (lunes a viernes, sin festivos nacionales).\nHecho cuando: un fallo en una operación no detiene las demás y reejecutar el proceso no duplica operaciones.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -609,13 +700,16 @@
       "sprint": "sp04",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-03",
+        "CU-12"
+      ]
     },
     {
       "id": "t29",
       "key": 29,
       "title": "Programadas y periódicas",
-      "desc": "",
+      "desc": "Transferencias programadas en una fecha futura y periódicas (semanal o mensual) con fecha de fin opcional; se pueden pausar y eliminar. Las ejecuta el proceso diario.\nHecho cuando: una periódica mensual se ejecuta cada mes hasta su fecha de fin y una pausada no se ejecuta.",
       "type": "story",
       "epic": "ep04",
       "prio": "p2",
@@ -623,13 +717,17 @@
       "sprint": "sp05",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-TRF-05",
+        "RF-TRF-06",
+        "CU-11"
+      ]
     },
     {
       "id": "t30",
       "key": 30,
       "title": "Memoria E1: introducción, estado del arte, objetivos, referencias APA",
-      "desc": "",
+      "desc": "Redactar el borrador de la Entrega 1 de la memoria: introducción, estado del arte (banca digital, apps similares, PSD2), objetivos y referencias en formato APA.\nHecho cuando: el borrador está completo y enviado al tutor para revisión antes de S6.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p2",
@@ -643,7 +741,7 @@
       "id": "t31",
       "key": 31,
       "title": "Módulo de solicitudes",
-      "desc": "",
+      "desc": "Módulo reutilizable de solicitudes de aprobación con estados PENDIENTE, APROBADA, RECHAZADA y CADUCADA (a las 72 h). Guarda tipo, solicitante, aprobador, operación, importe y caducidad.\nHecho cuando: al aprobar se ejecuta la operación, al rechazar o caducar se descarta y se avisa al solicitante, y la caducidad la aplica el proceso programado.",
       "type": "story",
       "epic": "ep05",
       "prio": "p2",
@@ -651,13 +749,19 @@
       "sprint": "sp06",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-APR-01",
+        "RF-APR-02",
+        "RF-APR-03",
+        "RN-APR-01",
+        "CU-15"
+      ]
     },
     {
       "id": "t32",
       "key": 32,
       "title": "Cuenta conjunta y aportaciones",
-      "desc": "",
+      "desc": "Abrir cuenta conjunta invitando a otro cliente (se activa al aceptar). Máximo 2 titulares con todos los permisos, aportación de cada uno, ingresos externos al 50 % y aprobación del otro si se retira más de lo aportado.\nHecho cuando: se cumplen los criterios del CU-06: con aprobación se ejecuta, con rechazo o caducidad no se mueve dinero, y ambos reciben aviso.",
       "type": "story",
       "epic": "ep05",
       "prio": "p2",
@@ -665,13 +769,23 @@
       "sprint": "sp06",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-CTA-05",
+        "RF-CTA-06",
+        "RF-CTA-07",
+        "RF-CTA-08",
+        "RN-CTA-01",
+        "RN-CTA-02",
+        "RN-CTA-03",
+        "CU-05",
+        "CU-06"
+      ]
     },
     {
       "id": "t33",
       "key": 33,
       "title": "Cerrar Entrega 1",
-      "desc": "",
+      "desc": "Cerrar y entregar la Entrega 1 de la memoria incorporando las correcciones del tutor al borrador de S5.\nHecho cuando: el documento está entregado el 17/03/2027.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p1",
@@ -685,7 +799,7 @@
       "id": "t34",
       "key": 34,
       "title": "Cuenta Kid",
-      "desc": "",
+      "desc": "El titular crea una cuenta Kid para un menor, con usuario propio y tarjeta prepago, y fija un gasto máximo. Un pago que lo supere queda pendiente de aprobación del titular. El menor solo consulta saldo y paga.\nHecho cuando: un pago Kid por encima del máximo crea una solicitud y el menor no puede hacer transferencias.",
       "type": "story",
       "epic": "ep05",
       "prio": "p2",
@@ -693,13 +807,19 @@
       "sprint": "sp07",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-CTA-09",
+        "RF-CTA-10",
+        "RF-CTA-11",
+        "RN-CTA-05",
+        "CU-07"
+      ]
     },
     {
       "id": "t35",
       "key": 35,
       "title": "UML y E-R",
-      "desc": "",
+      "desc": "Diagramas para la memoria: casos de uso, clases del dominio, componentes, secuencias de CU-09 y CU-10, y modelo entidad-relación.\nHecho cuando: están todos, coinciden con el código real y están insertados en la memoria.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p2",
@@ -713,7 +833,7 @@
       "id": "t36",
       "key": 36,
       "title": "DAFO y metodología",
-      "desc": "",
+      "desc": "Apartados de análisis DAFO del proyecto y de metodología (Scrum para una persona, sprints de 2 semanas, uso de este tablero, Git y CI).\nHecho cuando: ambos apartados están redactados en la memoria.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p2",
@@ -727,7 +847,7 @@
       "id": "t37",
       "key": 37,
       "title": "Categorías y reglas",
-      "desc": "",
+      "desc": "Categorías fijas del sistema más categorías propias del cliente (crear, renombrar, eliminar). Categorización automática por reglas (comercio, concepto, tipo) y corrección manual que se puede guardar como regla.\nHecho cuando: un movimiento nuevo se categoriza solo y una corrección guardada como regla se aplica a los siguientes.",
       "type": "story",
       "epic": "ep06",
       "prio": "p2",
@@ -735,13 +855,18 @@
       "sprint": "sp08",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-DSH-01",
+        "RF-DSH-02",
+        "RF-DSH-03",
+        "RF-DSH-04"
+      ]
     },
     {
       "id": "t38",
       "key": 38,
       "title": "Widgets y periodo",
-      "desc": "",
+      "desc": "Dashboard con selector de periodo (mes, trimestre, año, rango) y widgets: gasto por categoría, evolución de ingresos y gastos, saldo, top comercios y progreso de objetivos. El cliente elige qué widgets ver y su orden.\nHecho cuando: los datos cuadran con los movimientos y la configuración de widgets se guarda.",
       "type": "story",
       "epic": "ep06",
       "prio": "p2",
@@ -749,13 +874,18 @@
       "sprint": "sp08",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-DSH-05",
+        "RF-DSH-06",
+        "RF-DSH-07",
+        "CU-13"
+      ]
     },
     {
       "id": "t39",
       "key": 39,
       "title": "Cerrar Entrega 2",
-      "desc": "",
+      "desc": "Cerrar y entregar la Entrega 2 de la memoria, con los diagramas UML y E-R, DAFO y metodología.\nHecho cuando: el documento está entregado el 14/04/2027.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p1",
@@ -769,7 +899,7 @@
       "id": "t40",
       "key": 40,
       "title": "Objetivos de ahorro",
-      "desc": "",
+      "desc": "Crear, editar y eliminar objetivos de ahorro (nombre, meta, fecha límite, aportación mensual) y ver el progreso: importe, porcentaje y ritmo necesario. Aviso al alcanzarlo o si va en riesgo.\nHecho cuando: el progreso se calcula bien y se generan los avisos de alcanzado y en riesgo.",
       "type": "story",
       "epic": "ep07",
       "prio": "p2",
@@ -777,13 +907,18 @@
       "sprint": "sp09",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-AHO-01",
+        "RF-AHO-02",
+        "RF-AHO-04",
+        "CU-14"
+      ]
     },
     {
       "id": "t41",
       "key": 41,
       "title": "Ahorro automático mensual",
-      "desc": "",
+      "desc": "Proceso mensual que pasa de la cuenta principal a la de ahorro según RN-AHO-01: ahorrado = ingresos − gastos del mes; si ≤ 0 nada, si es menor que el objetivo lo ahorrado, si no el objetivo.\nHecho cuando: con ingresos 2.000 €, gastos 1.700 € y objetivo 200 € transfiere 200 €; con objetivo 500 € transfiere 300 €; con gastos > ingresos no transfiere nada.",
       "type": "story",
       "epic": "ep07",
       "prio": "p2",
@@ -791,13 +926,17 @@
       "sprint": "sp09",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-AHO-03",
+        "RN-AHO-01",
+        "CU-14"
+      ]
     },
     {
       "id": "t42",
       "key": 42,
       "title": "Notificaciones in-app",
-      "desc": "",
+      "desc": "Módulo que escucha eventos (movimientos, transferencias recibidas, solicitudes, objetivos, tarjeta bloqueada) y genera avisos según las preferencias. Umbral de gasto alto configurable y bandeja con contador de no leídas, marcar como leída y borrar.\nHecho cuando: cada evento genera su aviso si el tipo está activado y el contador se actualiza.",
       "type": "story",
       "epic": "ep08",
       "prio": "p2",
@@ -805,13 +944,20 @@
       "sprint": "sp09",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-NOT-01",
+        "RF-NOT-02",
+        "RF-NOT-03",
+        "RF-NOT-04",
+        "RN-NOT-01",
+        "CU-16"
+      ]
     },
     {
       "id": "t43",
       "key": 43,
       "title": "Desbloqueo por admin",
-      "desc": "",
+      "desc": "Pantalla de administrador para listar usuarios bloqueados y desbloquearlos, y consultar la auditoría de operaciones de dinero con filtros (usuario, tipo, fechas).\nHecho cuando: un usuario bloqueado vuelve a entrar tras desbloquearlo y la auditoría filtra correctamente; un cliente no accede a estas pantallas.",
       "type": "story",
       "epic": "ep09",
       "prio": "p2",
@@ -819,13 +965,17 @@
       "sprint": "sp09",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-ADM-01",
+        "RF-ADM-02",
+        "CU-17"
+      ]
     },
     {
       "id": "t44",
       "key": 44,
       "title": "Accesibilidad WCAG AA y temas",
-      "desc": "",
+      "desc": "Cumplir WCAG 2.1 AA: temas claro y oscuro, alto contraste, tipografía ajustable, reducir animaciones y modo simplificado. Diseño responsive desde 360 px.\nHecho cuando: Lighthouse/axe no dan errores AA en las pantallas principales y todo funciona a 360 px.",
       "type": "story",
       "epic": "ep10",
       "prio": "p2",
@@ -833,13 +983,19 @@
       "sprint": "sp10",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-ACC-01",
+        "RNF-ACC-02",
+        "RNF-ACC-03",
+        "RNF-ACC-04",
+        "RNF-USA-01"
+      ]
     },
     {
       "id": "t45",
       "key": 45,
       "title": "i18n ES/EN",
-      "desc": "",
+      "desc": "Externalizar todos los textos del frontend y traducirlos a español e inglés, con el idioma guardado en las preferencias del usuario.\nHecho cuando: no queda ningún texto sin clave de traducción y toda la app se puede usar en inglés.",
       "type": "story",
       "epic": "ep10",
       "prio": "p2",
@@ -847,13 +1003,16 @@
       "sprint": "sp10",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-I18N-01",
+        "RF-USR-10"
+      ]
     },
     {
       "id": "t46",
       "key": 46,
       "title": "Cobertura 70 %",
-      "desc": "",
+      "desc": "Completar tests unitarios y de integración (JUnit 5, Mockito, Testcontainers con Oracle) hasta al menos un 70 % de cobertura en la capa de negocio, incluidos tests de concurrencia en operaciones de dinero.\nHecho cuando: el informe JaCoCo en CI marca ≥ 70 % en la capa de negocio.",
       "type": "story",
       "epic": "ep11",
       "prio": "p2",
@@ -861,13 +1020,16 @@
       "sprint": "sp10",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-CAL-01",
+        "RNF-INT-01"
+      ]
     },
     {
       "id": "t47",
       "key": 47,
       "title": "Prueba de carga",
-      "desc": "",
+      "desc": "Prueba de carga con JMeter o k6 sobre login, consulta de movimientos y transferencias con 50 usuarios concurrentes.\nHecho cuando: el 95 % de las peticiones responde en menos de 2 s sin errores, y los resultados están documentados para la memoria.",
       "type": "story",
       "epic": "ep11",
       "prio": "p2",
@@ -875,13 +1037,16 @@
       "sprint": "sp10",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-REN-01",
+        "RNF-REN-02"
+      ]
     },
     {
       "id": "t48",
       "key": 48,
       "title": "Datos de prueba",
-      "desc": "",
+      "desc": "Migración o script Flyway con datos ficticios: varios usuarios de cada tipo (cliente, conjunta, Kid, admin) y varios meses de movimientos variados para que el dashboard y la demo tengan contenido.\nHecho cuando: en una base limpia se cargan los datos y el dashboard muestra gráficas con sentido.",
       "type": "story",
       "epic": "ep11",
       "prio": "p2",
@@ -889,13 +1054,15 @@
       "sprint": "sp10",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RNF-DAT-01"
+      ]
     },
     {
       "id": "t49",
       "key": 49,
       "title": "Memoria: implementación, pruebas, conclusiones",
-      "desc": "",
+      "desc": "Redactar los capítulos de implementación, pruebas, resultados y conclusiones de la memoria (apartados 5.1 a 5.3 basados en la especificación).\nHecho cuando: los capítulos están completos con capturas, resultados de cobertura y de carga.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p2",
@@ -909,7 +1076,7 @@
       "id": "t50",
       "key": 50,
       "title": "Cerrar Entrega 3",
-      "desc": "",
+      "desc": "Cerrar y entregar el TFT completo (Entrega 3) con el núcleo terminado y probado.\nHecho cuando: el documento completo y el código están entregados el 19/05/2027.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p1",
@@ -923,7 +1090,7 @@
       "id": "t51",
       "key": 51,
       "title": "Bizum",
-      "desc": "",
+      "desc": "Segundo bloque, solo si el núcleo está cerrado: vincular teléfono a una cuenta, enviar Bizum por teléfono a otro cliente (inmediata con máximo por operación y diario) y solicitar dinero (usa el módulo de solicitudes).\nHecho cuando: un envío entre dos clientes funciona y una petición se puede aceptar o rechazar.",
       "type": "story",
       "epic": "ep13",
       "prio": "p2",
@@ -931,13 +1098,17 @@
       "sprint": "sp11",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-BIZ-01",
+        "RF-BIZ-02",
+        "RF-BIZ-03"
+      ]
     },
     {
       "id": "t52",
       "key": 52,
       "title": "Correcciones del tutor",
-      "desc": "",
+      "desc": "Aplicar a la memoria y al código las correcciones que indique el tutor tras la Entrega 3.\nHecho cuando: todas las correcciones están resueltas o justificadas antes de la entrega final.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p2",
@@ -951,7 +1122,7 @@
       "id": "t53",
       "key": 53,
       "title": "Backoffice si hay margen",
-      "desc": "",
+      "desc": "Segundo bloque, solo si hay margen: rol EMPLEADO con validación de altas, aprobación de préstamos, bloqueos de cuentas y tarjetas con motivo, alertas de fraude por reglas y panel de métricas.\nHecho cuando: al menos una función del backoffice está terminada y probada; si no da tiempo, se describe como trabajo futuro.",
       "type": "story",
       "epic": "ep14",
       "prio": "p3",
@@ -959,13 +1130,19 @@
       "sprint": "sp12",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-BKO-01",
+        "RF-BKO-02",
+        "RF-BKO-03",
+        "RF-BKO-04",
+        "RF-BKO-05"
+      ]
     },
     {
       "id": "t54",
       "key": 54,
       "title": "Preparar defensa",
-      "desc": "",
+      "desc": "Preparar la defensa: presentación, guion, demo grabada como plan B con los datos de prueba y ensayo cronometrado.\nHecho cuando: la presentación está lista y se ha ensayado al menos dos veces.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p2",
@@ -979,7 +1156,7 @@
       "id": "t55",
       "key": 55,
       "title": "Entrega final",
-      "desc": "",
+      "desc": "Entrega final del TFT con las correcciones aplicadas.\nHecho cuando: memoria, código y presentación están entregados el 16/06/2027.",
       "type": "doc",
       "epic": "ep12",
       "prio": "p1",
@@ -993,7 +1170,7 @@
       "id": "t56",
       "key": 56,
       "title": "Ampliaciones (ver especificación, EP-15)",
-      "desc": "",
+      "desc": "Ampliaciones opcionales (sección 4.2 de la especificación): inversiones con datos reales, chatbot de soporte, PWA, agregación PSD2, productos financieros, verificación con foto de DNI, pasarela real en modo test, email/push, gestión de dispositivos, voz y multidivisa.\nHecho cuando: se elige alguna solo si sobra tiempo; si no, aparecen como trabajo futuro en la memoria.",
       "type": "story",
       "epic": "ep15",
       "prio": "p3",
@@ -1001,7 +1178,13 @@
       "sprint": "",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [
+        "RF-INV-01",
+        "RF-IA-01",
+        "RF-MOV-01",
+        "RF-AGR-01",
+        "RF-PRO-01"
+      ]
     }
   ]
 }

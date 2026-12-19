@@ -45,6 +45,10 @@ nav a.on{color:var(--ink);border-color:var(--red)}
 .col h2 span{color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);padding:10px 12px;cursor:grab;display:grid;gap:6px}
 .card.dragging{opacity:.4}
+.card .d{font-size:13px;line-height:1.4;color:var(--mute);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.nodesc .card .d,.nodesc td .d{display:none}
+td .d{font-size:13px;color:var(--mute);margin:2px 0 0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px}
 .card .t{font-weight:600;line-height:1.3;border:0;background:none;text-align:start;padding:0;cursor:pointer}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .key{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -99,6 +103,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <input id="q" type="search" placeholder="Buscar por título, clave o etiqueta" aria-label="Buscar">
   <select id="fe" aria-label="Epic"></select>
   <select id="fp" aria-label="Prioridad"></select>
+  <label class="chk"><input type="checkbox" id="showDesc" checked> Ver descripciones</label>
 </div>
 <p class="note" id="note"></p>
 <main id="view"></main>
@@ -107,7 +112,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <form class="dlg" id="form">
     <h2 id="dt">Nueva tarea</h2>
     <label class="f">Título<input id="i_title" required maxlength="140"></label>
-    <label class="f">Descripción<textarea id="i_desc" rows="4"></textarea></label>
+    <label class="f">Descripción y alcance<textarea id="i_desc" rows="6" placeholder="Qué incluye la tarea y cuándo se da por terminada"></textarea></label>
     <div class="g2">
       <label class="f">Tipo<select id="i_type"></select></label>
       <label class="f">Prioridad<select id="i_prio"></select></label>
@@ -183,6 +188,7 @@ function card(t){const late=t.due&&t.due<today()&&t.status!=='done';const si=ST.
   return `<article class="card" draggable="true" data-id="${esc(t.id)}">
   <div class="meta"><span class="key">TFG-${esc(t.key)}</span><span class="ep" style="background:${epc(t.epic)}" title="${esc(lbl(EP,t.epic))}">${esc(epCode(t.epic))}</span><span>${esc(lbl(TY,t.type))}</span></div>
   <button class="t" data-open="${esc(t.id)}">${esc(t.title)}</button>
+  ${t.desc?`<p class="d">${esc(t.desc)}</p>`:''}
   <div class="meta"><span class="pr ${esc(t.prio)}">● ${esc(lbl(PR,t.prio))}</span>${t.due?`<span class="${late?'late':''}">${late?'Vencida ':''}${esc(fmt(t.due))}</span>`:''}${t.pts?`<span>${esc(t.pts)} pts</span>`:''}${(t.labels||[]).map(l=>`<span class="lab">${esc(l)}</span>`).join('')}</div>
   <div class="mv"><button data-mv="-1" data-id="${esc(t.id)}" aria-label="Mover a la izquierda"${si<=0?' disabled style="visibility:hidden"':''}>←</button><button data-mv="1" data-id="${esc(t.id)}" aria-label="Mover a la derecha"${si>=3?' disabled style="visibility:hidden"':''}>→</button></div>
   </article>`}
@@ -207,7 +213,7 @@ function board(){const list=filt().filter(t=>cur==='all'||t.sprint===cur);
 function backlog(){const list=filt();
   const ep=EP.map(([k,n,c])=>{const a=tasks.filter(t=>t.epic===k),d=a.filter(t=>t.status==='done').length;const p=a.length?Math.round(d/a.length*100):0;
     return `<div style="border-color:${c}"><b>${esc(epCode(k))} · ${esc(n)}</b><span class="sub">${d} de ${a.length} hechas · ${p}%</span><div class="bar"><i style="width:${p}%;background:${c}"></i></div></div>`}).join('');
-  const tbl=rows=>rows.length?`<table class="stack"><thead><tr><th>Clave</th><th>Título</th><th>Epic</th><th>Prioridad</th><th>Estado</th><th>Fecha</th><th>Puntos</th></tr></thead><tbody>${rows.map(t=>`<tr><td class="key">TFG-${esc(t.key)}</td><td><button class="t" style="border:0;background:none;padding:0;text-align:start;font-weight:600;cursor:pointer" data-open="${esc(t.id)}">${esc(t.title)}</button></td><td><span class="ep" style="background:${epc(t.epic)}" title="${esc(lbl(EP,t.epic))}">${esc(epCode(t.epic))}</span></td><td class="pr ${esc(t.prio)}">${esc(lbl(PR,t.prio))}</td><td>${esc(lbl(ST,t.status))}</td><td class="n">${esc(fmt(t.due))}</td><td class="n">${esc(t.pts||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Sin tareas.</p>';
+  const tbl=rows=>rows.length?`<table class="stack"><thead><tr><th>Clave</th><th>Título</th><th>Epic</th><th>Prioridad</th><th>Estado</th><th>Fecha</th><th>Puntos</th></tr></thead><tbody>${rows.map(t=>`<tr><td class="key">TFG-${esc(t.key)}</td><td><button class="t" style="border:0;background:none;padding:0;text-align:start;font-weight:600;cursor:pointer" data-open="${esc(t.id)}">${esc(t.title)}</button>${t.desc?`<p class="d">${esc(t.desc)}</p>`:''}</td><td><span class="ep" style="background:${epc(t.epic)}" title="${esc(lbl(EP,t.epic))}">${esc(epCode(t.epic))}</span></td><td class="pr ${esc(t.prio)}">${esc(lbl(PR,t.prio))}</td><td>${esc(lbl(ST,t.status))}</td><td class="n">${esc(fmt(t.due))}</td><td class="n">${esc(t.pts||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Sin tareas.</p>';
   const groups=[...sprintList().map(s=>({s,rows:list.filter(t=>t.sprint===s.id)})),{s:null,rows:list.filter(t=>!t.sprint||!sprints.some(x=>x.id===t.sprint))}];
   return `<section class="wrap"><div><div class="sh"><h2>Progreso por epic</h2></div><div class="epics" style="margin-top:12px">${ep}</div></div>
   ${groups.map(({s,rows})=>`<div><div class="sh"><h2>${s?esc(s.name):'Backlog sin sprint'}</h2><span class="sub">${s?esc(fmt(s.start)+' – '+fmt(s.end))+' · ':''}${s&&s.hito?`<b class="late">${esc(s.hito)} · ${esc(fmt(s.hitoDate))}</b> · `:''}${s&&s.goal?esc(s.goal)+' · ':''}${rows.length} tareas · ${rows.reduce((a,t)=>a+(+t.pts||0),0)} pts ${s?`<button class="btn sm" data-dels="${esc(s.id)}">Quitar sprint</button>`:''}</span></div>${tbl(rows)}</div>`).join('')}
@@ -254,6 +260,9 @@ $('pubBtn').addEventListener('click',async()=>{const b=$('pubBtn');if(b.disabled
   finally{b.disabled=false;b.textContent='Publicar en GitHub'}});
 $('sprintSel').addEventListener('change',e=>{cur=e.target.value;try{localStorage.setItem('tfg-sprint',cur)}catch(x){}render()});
 for(const id of['q','fe','fp'])$(id).addEventListener('input',render);
+const setDesc=v=>{document.body.classList.toggle('nodesc',!v);$('showDesc').checked=v};
+try{setDesc(localStorage.getItem('tfg-desc')!=='0')}catch(e){}
+$('showDesc').addEventListener('change',e=>{setDesc(e.target.checked);try{localStorage.setItem('tfg-desc',e.target.checked?'1':'0')}catch(x){}});
 addEventListener('hashchange',render);
 $('view').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openForm(tasks.find(t=>t.id===o.dataset.open));return}
   const m=e.target.closest('[data-mv]');if(m){const t=tasks.find(x=>x.id===m.dataset.id);const i=ST.findIndex(s=>s[0]===t.status)+ +m.dataset.mv;if(ST[i])putTask({...t,status:ST[i][0]});return}
