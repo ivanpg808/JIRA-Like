@@ -1,102 +1,102 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-19T10:30:00Z",
+  "publishedAt": "2026-12-25T12:30:00Z",
   "epics": [
     {
       "id": "ep00",
       "code": "EP-00",
       "name": "Infraestructura y DevOps",
-      "color": "#3d3d3d"
+      "color": "#6b7776"
     },
     {
       "id": "ep01",
       "code": "EP-01",
       "name": "Usuarios y seguridad",
-      "color": "#0a5cff"
+      "color": "#2f6fd0"
     },
     {
       "id": "ep02",
       "code": "EP-02",
       "name": "Cuentas",
-      "color": "#00875a"
+      "color": "#14897a"
     },
     {
       "id": "ep03",
       "code": "EP-03",
       "name": "Tarjetas y pagos",
-      "color": "#b8002b"
+      "color": "#c8452f"
     },
     {
       "id": "ep04",
       "code": "EP-04",
       "name": "Transferencias",
-      "color": "#e4002b"
+      "color": "#dd7a1a"
     },
     {
       "id": "ep05",
       "code": "EP-05",
       "name": "Solicitudes de aprobación, conjunta y Kid",
-      "color": "#7a3cff"
+      "color": "#8658d6"
     },
     {
       "id": "ep06",
       "code": "EP-06",
       "name": "Dashboard de gastos",
-      "color": "#c2410c"
+      "color": "#c03f8f"
     },
     {
       "id": "ep07",
       "code": "EP-07",
       "name": "Objetivos de ahorro",
-      "color": "#0e7490"
+      "color": "#5c962a"
     },
     {
       "id": "ep08",
       "code": "EP-08",
       "name": "Notificaciones in-app",
-      "color": "#a21caf"
+      "color": "#c8940c"
     },
     {
       "id": "ep09",
       "code": "EP-09",
       "name": "Administración y auditoría",
-      "color": "#4d7c0f"
+      "color": "#8a6242"
     },
     {
       "id": "ep10",
       "code": "EP-10",
       "name": "Accesibilidad e i18n",
-      "color": "#1d4ed8"
+      "color": "#1c94bd"
     },
     {
       "id": "ep11",
       "code": "EP-11",
       "name": "Calidad y pruebas",
-      "color": "#6b6b6b"
+      "color": "#4f5bb5"
     },
     {
       "id": "ep12",
       "code": "EP-12",
       "name": "Memoria del TFT",
-      "color": "#b45f00"
+      "color": "#b0325a"
     },
     {
       "id": "ep13",
       "code": "EP-13",
       "name": "Bizum (2º bloque)",
-      "color": "#0f766e"
+      "color": "#3f8f5c"
     },
     {
       "id": "ep14",
       "code": "EP-14",
       "name": "Backoffice (2º bloque)",
-      "color": "#9f1239"
+      "color": "#a5659a"
     },
     {
       "id": "ep15",
       "code": "EP-15",
       "name": "Ampliaciones (backlog)",
-      "color": "#57534e"
+      "color": "#878a32"
     }
   ],
   "sprints": [
@@ -233,6 +233,20 @@
       "pts": 0,
       "labels": [
         "RNF-CAL-02"
+      ],
+      "checks": [
+        {
+          "t": "README, .gitignore y licencia en el repo",
+          "d": false
+        },
+        {
+          "t": "Ramas main y develop creadas",
+          "d": false
+        },
+        {
+          "t": "main protegida: solo se fusiona por PR",
+          "d": false
+        }
       ]
     },
     {
@@ -249,6 +263,24 @@
       "pts": 0,
       "labels": [
         "RNF-DES-01"
+      ],
+      "checks": [
+        {
+          "t": "docker compose up arranca backend, frontend y Oracle",
+          "d": false
+        },
+        {
+          "t": "El backend conecta con Oracle",
+          "d": false
+        },
+        {
+          "t": "Los datos sobreviven a un reinicio",
+          "d": false
+        },
+        {
+          "t": "Probado en una máquina limpia",
+          "d": false
+        }
       ]
     },
     {
@@ -266,6 +298,20 @@
       "labels": [
         "RNF-MAN-01",
         "RNF-DAT-01"
+      ],
+      "checks": [
+        {
+          "t": "El proyecto arranca",
+          "d": false
+        },
+        {
+          "t": "La migración V1 se aplica en Oracle",
+          "d": false
+        },
+        {
+          "t": "Pasa el test de módulos de Spring Modulith",
+          "d": false
+        }
       ]
     },
     {
@@ -282,6 +328,20 @@
       "pts": 0,
       "labels": [
         "RNF-USA-01"
+      ],
+      "checks": [
+        {
+          "t": "Se sirve desde Docker",
+          "d": false
+        },
+        {
+          "t": "Muestra la pantalla de inicio",
+          "d": false
+        },
+        {
+          "t": "Llama al endpoint de salud del backend",
+          "d": false
+        }
       ]
     },
     {
@@ -299,6 +359,24 @@
       "labels": [
         "RNF-CAL-02",
         "RNF-CAL-01"
+      ],
+      "checks": [
+        {
+          "t": "Un PR con un test roto queda en rojo",
+          "d": false
+        },
+        {
+          "t": "Un PR correcto queda en verde",
+          "d": false
+        },
+        {
+          "t": "El informe JaCoCo se guarda como artefacto",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t3",
+        "t4"
       ]
     },
     {
@@ -317,6 +395,23 @@
         "RF-USR-01",
         "RNF-SEG-01",
         "CU-01"
+      ],
+      "checks": [
+        {
+          "t": "Un DNI con letra incorrecta se rechaza",
+          "d": false
+        },
+        {
+          "t": "Un email repetido se rechaza",
+          "d": false
+        },
+        {
+          "t": "La contraseña se guarda cifrada con BCrypt",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t3"
       ]
     },
     {
@@ -335,6 +430,23 @@
         "RF-USR-02",
         "RNF-SEG-07",
         "CU-01"
+      ],
+      "checks": [
+        {
+          "t": "Se muestra el QR y se pide el primer código",
+          "d": false
+        },
+        {
+          "t": "Sin código TOTP válido no se crea el usuario",
+          "d": false
+        },
+        {
+          "t": "El secreto se guarda cifrado",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t6"
       ]
     },
     {
@@ -353,6 +465,23 @@
         "RF-USR-04",
         "RNF-SEG-02",
         "CU-02"
+      ],
+      "checks": [
+        {
+          "t": "Login completo desde Angular con TOTP",
+          "d": false
+        },
+        {
+          "t": "El JWT de acceso caduca a los 15 min",
+          "d": false
+        },
+        {
+          "t": "Un refresco revocado ya no sirve",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t7"
       ]
     },
     {
@@ -370,6 +499,19 @@
       "labels": [
         "RF-USR-09",
         "RNF-SEG-04"
+      ],
+      "checks": [
+        {
+          "t": "Test 403 al ver recursos de otro cliente",
+          "d": false
+        },
+        {
+          "t": "Test 403 al entrar en rutas de admin sin serlo",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t8"
       ]
     },
     {
@@ -388,6 +530,19 @@
         "RF-USR-05",
         "RNF-SEG-06",
         "CU-02"
+      ],
+      "checks": [
+        {
+          "t": "El 5.º intento fallido bloquea la cuenta",
+          "d": false
+        },
+        {
+          "t": "Un usuario bloqueado no entra ni con la contraseña correcta",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t8"
       ]
     },
     {
@@ -407,6 +562,23 @@
         "RF-USR-08",
         "RF-USR-10",
         "CU-03"
+      ],
+      "checks": [
+        {
+          "t": "Email, teléfono y dirección se pueden editar",
+          "d": false
+        },
+        {
+          "t": "Cambiar la contraseña sin TOTP válido se rechaza",
+          "d": false
+        },
+        {
+          "t": "Las preferencias se guardan",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t8"
       ]
     },
     {
@@ -423,6 +595,23 @@
       "pts": 0,
       "labels": [
         "RF-USR-06"
+      ],
+      "checks": [
+        {
+          "t": "Aviso 30 segundos antes del cierre",
+          "d": false
+        },
+        {
+          "t": "Sin actividad, la sesión se cierra a los 5 min",
+          "d": false
+        },
+        {
+          "t": "Pulsar «seguir» mantiene la sesión",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t8"
       ]
     },
     {
@@ -439,6 +628,20 @@
       "pts": 0,
       "labels": [
         "RF-CTA-01"
+      ],
+      "checks": [
+        {
+          "t": "Test con IBAN válidos",
+          "d": false
+        },
+        {
+          "t": "Test con IBAN inválidos",
+          "d": false
+        },
+        {
+          "t": "Validador reutilizable desde transferencias",
+          "d": false
+        }
       ]
     },
     {
@@ -458,6 +661,24 @@
         "RF-CTA-02",
         "RF-CTA-04",
         "RN-CTA-04"
+      ],
+      "checks": [
+        {
+          "t": "Al registrarse existen las dos cuentas con IBAN válido",
+          "d": false
+        },
+        {
+          "t": "Las dos empiezan con saldo 0 €",
+          "d": false
+        },
+        {
+          "t": "La de ahorro rechaza otros destinos",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t6",
+        "t13"
       ]
     },
     {
@@ -475,6 +696,23 @@
       "labels": [
         "RF-CTA-03",
         "CU-04"
+      ],
+      "checks": [
+        {
+          "t": "Los filtros combinados devuelven lo correcto",
+          "d": false
+        },
+        {
+          "t": "La lista está paginada",
+          "d": false
+        },
+        {
+          "t": "Un cliente no ve movimientos de otro",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t14"
       ]
     },
     {
@@ -491,6 +729,19 @@
       "pts": 0,
       "labels": [
         "RNF-SEG-05"
+      ],
+      "checks": [
+        {
+          "t": "Cada movimiento genera su entrada de auditoría",
+          "d": false
+        },
+        {
+          "t": "No se puede editar ni borrar desde la aplicación",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t14"
       ]
     },
     {
@@ -510,6 +761,23 @@
         "RF-TAR-02",
         "RN-TAR-01",
         "RNF-SEG-07"
+      ],
+      "checks": [
+        {
+          "t": "Una segunda tarjeta del mismo tipo se rechaza",
+          "d": false
+        },
+        {
+          "t": "Los números pasan la validación Luhn",
+          "d": false
+        },
+        {
+          "t": "PIN y CVV se guardan cifrados",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t14"
       ]
     },
     {
@@ -529,6 +797,23 @@
         "RF-TAR-04",
         "RF-TAR-06",
         "CU-08"
+      ],
+      "checks": [
+        {
+          "t": "Una tarjeta bloqueada rechaza pagos",
+          "d": false
+        },
+        {
+          "t": "Un límite por encima del máximo no se guarda",
+          "d": false
+        },
+        {
+          "t": "Se ven los gastos de cada tarjeta",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t17"
       ]
     },
     {
@@ -546,6 +831,20 @@
       "labels": [
         "RF-TAR-05",
         "CU-08"
+      ],
+      "checks": [
+        {
+          "t": "Sin TOTP válido no se muestran",
+          "d": false
+        },
+        {
+          "t": "No viajan en claro en los listados",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t7",
+        "t17"
       ]
     },
     {
@@ -563,6 +862,23 @@
       "labels": [
         "RF-TAR-07",
         "RN-TAR-02"
+      ],
+      "checks": [
+        {
+          "t": "La liquidación carga lo dispuesto en la cuenta",
+          "d": false
+        },
+        {
+          "t": "La tarjeta vuelve a 0 €",
+          "d": false
+        },
+        {
+          "t": "Reejecutarla no duplica el cargo",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t17"
       ]
     },
     {
@@ -580,6 +896,19 @@
       "labels": [
         "RF-TAR-08",
         "RF-TAR-09"
+      ],
+      "checks": [
+        {
+          "t": "La prepago rechaza pagos sin saldo",
+          "d": false
+        },
+        {
+          "t": "La desechable desaparece tras el primer pago",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t17"
       ]
     },
     {
@@ -598,6 +927,23 @@
         "RF-TAR-10",
         "RNF-MAN-02",
         "CU-09"
+      ],
+      "checks": [
+        {
+          "t": "Un pago correcto crea el movimiento categorizado",
+          "d": false
+        },
+        {
+          "t": "Una tarjeta bloqueada devuelve rechazo sin movimiento",
+          "d": false
+        },
+        {
+          "t": "Un límite superado devuelve rechazo sin movimiento",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t17"
       ]
     },
     {
@@ -617,6 +963,28 @@
         "RF-TRF-02",
         "RNF-INT-01",
         "CU-10"
+      ],
+      "checks": [
+        {
+          "t": "El saldo nunca queda negativo",
+          "d": false
+        },
+        {
+          "t": "Un IBAN inválido se rechaza",
+          "d": false
+        },
+        {
+          "t": "La operación queda en auditoría",
+          "d": false
+        },
+        {
+          "t": "Repetir la petición no duplica la transferencia",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t13",
+        "t14"
       ]
     },
     {
@@ -636,6 +1004,23 @@
         "RF-TRF-04",
         "RN-TRF-01",
         "RN-TRF-02"
+      ],
+      "checks": [
+        {
+          "t": "Una estándar se cancela antes de la hora de corte",
+          "d": false
+        },
+        {
+          "t": "Después del corte ya no se puede cancelar",
+          "d": false
+        },
+        {
+          "t": "Una inmediata no se puede cancelar",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t23"
       ]
     },
     {
@@ -653,6 +1038,19 @@
       "labels": [
         "RF-TRF-07",
         "RN-TRF-03"
+      ],
+      "checks": [
+        {
+          "t": "Superar el límite del día se rechaza",
+          "d": false
+        },
+        {
+          "t": "No se puede fijar un límite de más de 10.000 €",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t23"
       ]
     },
     {
@@ -670,6 +1068,20 @@
       "labels": [
         "RF-TRF-08",
         "RN-TRF-04"
+      ],
+      "checks": [
+        {
+          "t": "Una transferencia de 600 € pide TOTP",
+          "d": false
+        },
+        {
+          "t": "Un IBAN externo no confiable pide TOTP",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t7",
+        "t23"
       ]
     },
     {
@@ -686,6 +1098,23 @@
       "pts": 0,
       "labels": [
         "RF-TRF-09"
+      ],
+      "checks": [
+        {
+          "t": "Alta, edición y baja de beneficiarios",
+          "d": false
+        },
+        {
+          "t": "Marcar como confiable sin TOTP falla",
+          "d": false
+        },
+        {
+          "t": "A un confiable no se le pide TOTP por ser externo",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t23"
       ]
     },
     {
@@ -703,6 +1132,23 @@
       "labels": [
         "RF-TRF-03",
         "CU-12"
+      ],
+      "checks": [
+        {
+          "t": "Un fallo no detiene las demás operaciones",
+          "d": false
+        },
+        {
+          "t": "Reejecutar el proceso no duplica operaciones",
+          "d": false
+        },
+        {
+          "t": "No ejecuta en fines de semana ni festivos",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t24"
       ]
     },
     {
@@ -721,6 +1167,19 @@
         "RF-TRF-05",
         "RF-TRF-06",
         "CU-11"
+      ],
+      "checks": [
+        {
+          "t": "Una periódica mensual se ejecuta hasta su fecha de fin",
+          "d": false
+        },
+        {
+          "t": "Una periódica pausada no se ejecuta",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t28"
       ]
     },
     {
@@ -735,7 +1194,29 @@
       "sprint": "sp05",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Introducción",
+          "d": false
+        },
+        {
+          "t": "Estado del arte",
+          "d": false
+        },
+        {
+          "t": "Objetivos",
+          "d": false
+        },
+        {
+          "t": "Referencias en formato APA",
+          "d": false
+        },
+        {
+          "t": "Enviado al tutor antes del Sprint 6",
+          "d": false
+        }
+      ]
     },
     {
       "id": "t31",
@@ -754,7 +1235,25 @@
         "RF-APR-02",
         "RF-APR-03",
         "RN-APR-01",
-        "CU-15"
+        "CU-15",
+        "RF-APR-04"
+      ],
+      "checks": [
+        {
+          "t": "Al aprobar se ejecuta la operación",
+          "d": false
+        },
+        {
+          "t": "Al rechazar o caducar se descarta y se avisa",
+          "d": false
+        },
+        {
+          "t": "La caducidad a las 72 h la aplica el proceso programado",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t9"
       ]
     },
     {
@@ -779,6 +1278,28 @@
         "RN-CTA-03",
         "CU-05",
         "CU-06"
+      ],
+      "checks": [
+        {
+          "t": "Se activa cuando el otro cliente acepta",
+          "d": false
+        },
+        {
+          "t": "Con aprobación, la retirada se ejecuta",
+          "d": false
+        },
+        {
+          "t": "Con rechazo o caducidad no se mueve dinero",
+          "d": false
+        },
+        {
+          "t": "Los dos titulares reciben el aviso",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t14",
+        "t31"
       ]
     },
     {
@@ -793,7 +1314,20 @@
       "sprint": "sp06",
       "due": "2027-03-17",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Correcciones del tutor incorporadas",
+          "d": false
+        },
+        {
+          "t": "Documento entregado el 17/03/2027",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t30"
+      ]
     },
     {
       "id": "t34",
@@ -813,6 +1347,20 @@
         "RF-CTA-11",
         "RN-CTA-05",
         "CU-07"
+      ],
+      "checks": [
+        {
+          "t": "Un pago por encima del máximo crea una solicitud",
+          "d": false
+        },
+        {
+          "t": "El menor no puede hacer transferencias",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t21",
+        "t31"
       ]
     },
     {
@@ -827,7 +1375,33 @@
       "sprint": "sp07",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Casos de uso",
+          "d": false
+        },
+        {
+          "t": "Clases del dominio",
+          "d": false
+        },
+        {
+          "t": "Componentes",
+          "d": false
+        },
+        {
+          "t": "Secuencias de CU-09 y CU-10",
+          "d": false
+        },
+        {
+          "t": "Modelo entidad-relación",
+          "d": false
+        },
+        {
+          "t": "Insertados en la memoria",
+          "d": false
+        }
+      ]
     },
     {
       "id": "t36",
@@ -841,7 +1415,17 @@
       "sprint": "sp07",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Análisis DAFO redactado",
+          "d": false
+        },
+        {
+          "t": "Metodología redactada",
+          "d": false
+        }
+      ]
     },
     {
       "id": "t37",
@@ -860,6 +1444,19 @@
         "RF-DSH-02",
         "RF-DSH-03",
         "RF-DSH-04"
+      ],
+      "checks": [
+        {
+          "t": "Un movimiento nuevo se categoriza solo",
+          "d": false
+        },
+        {
+          "t": "Una corrección guardada como regla se aplica a los siguientes",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t15"
       ]
     },
     {
@@ -879,6 +1476,19 @@
         "RF-DSH-06",
         "RF-DSH-07",
         "CU-13"
+      ],
+      "checks": [
+        {
+          "t": "Los datos cuadran con los movimientos",
+          "d": false
+        },
+        {
+          "t": "La configuración de widgets se guarda",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t37"
       ]
     },
     {
@@ -893,7 +1503,21 @@
       "sprint": "sp08",
       "due": "2027-04-14",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Diagramas, DAFO y metodología incluidos",
+          "d": false
+        },
+        {
+          "t": "Documento entregado el 14/04/2027",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t35",
+        "t36"
+      ]
     },
     {
       "id": "t40",
@@ -912,6 +1536,23 @@
         "RF-AHO-02",
         "RF-AHO-04",
         "CU-14"
+      ],
+      "checks": [
+        {
+          "t": "El progreso se calcula bien",
+          "d": false
+        },
+        {
+          "t": "Aviso al alcanzar el objetivo",
+          "d": false
+        },
+        {
+          "t": "Aviso si va en riesgo",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t14"
       ]
     },
     {
@@ -930,6 +1571,23 @@
         "RF-AHO-03",
         "RN-AHO-01",
         "CU-14"
+      ],
+      "checks": [
+        {
+          "t": "Con objetivo 200 € transfiere 200 €",
+          "d": false
+        },
+        {
+          "t": "Con objetivo 500 € transfiere 300 €",
+          "d": false
+        },
+        {
+          "t": "Con gastos mayores que ingresos no transfiere nada",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t40"
       ]
     },
     {
@@ -951,6 +1609,20 @@
         "RF-NOT-04",
         "RN-NOT-01",
         "CU-16"
+      ],
+      "checks": [
+        {
+          "t": "Cada evento activado genera su aviso",
+          "d": false
+        },
+        {
+          "t": "El contador de no leídas se actualiza",
+          "d": false
+        },
+        {
+          "t": "El umbral de gasto alto es configurable",
+          "d": false
+        }
       ]
     },
     {
@@ -969,6 +1641,24 @@
         "RF-ADM-01",
         "RF-ADM-02",
         "CU-17"
+      ],
+      "checks": [
+        {
+          "t": "Un usuario desbloqueado vuelve a entrar",
+          "d": false
+        },
+        {
+          "t": "La auditoría filtra por usuario, tipo y fechas",
+          "d": false
+        },
+        {
+          "t": "Un cliente no accede a estas pantallas",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t10",
+        "t16"
       ]
     },
     {
@@ -989,6 +1679,20 @@
         "RNF-ACC-03",
         "RNF-ACC-04",
         "RNF-USA-01"
+      ],
+      "checks": [
+        {
+          "t": "Lighthouse o axe sin errores AA",
+          "d": false
+        },
+        {
+          "t": "Todo funciona a 360 px",
+          "d": false
+        },
+        {
+          "t": "Temas claro, oscuro y alto contraste",
+          "d": false
+        }
       ]
     },
     {
@@ -1006,6 +1710,16 @@
       "labels": [
         "RNF-I18N-01",
         "RF-USR-10"
+      ],
+      "checks": [
+        {
+          "t": "Ningún texto sin clave de traducción",
+          "d": false
+        },
+        {
+          "t": "Toda la app se puede usar en inglés",
+          "d": false
+        }
       ]
     },
     {
@@ -1023,6 +1737,16 @@
       "labels": [
         "RNF-CAL-01",
         "RNF-INT-01"
+      ],
+      "checks": [
+        {
+          "t": "JaCoCo marca al menos un 70 % en la capa de negocio",
+          "d": false
+        },
+        {
+          "t": "Tests de concurrencia en operaciones de dinero",
+          "d": false
+        }
       ]
     },
     {
@@ -1040,6 +1764,23 @@
       "labels": [
         "RNF-REN-01",
         "RNF-REN-02"
+      ],
+      "checks": [
+        {
+          "t": "El 95 % de las peticiones responde en menos de 2 s",
+          "d": false
+        },
+        {
+          "t": "50 usuarios concurrentes sin errores",
+          "d": false
+        },
+        {
+          "t": "Resultados documentados para la memoria",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t48"
       ]
     },
     {
@@ -1056,6 +1797,16 @@
       "pts": 0,
       "labels": [
         "RNF-DAT-01"
+      ],
+      "checks": [
+        {
+          "t": "Los datos se cargan en una base limpia",
+          "d": false
+        },
+        {
+          "t": "El dashboard muestra gráficas con sentido",
+          "d": false
+        }
       ]
     },
     {
@@ -1070,7 +1821,29 @@
       "sprint": "sp10",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Implementación",
+          "d": false
+        },
+        {
+          "t": "Pruebas y resultados",
+          "d": false
+        },
+        {
+          "t": "Conclusiones",
+          "d": false
+        },
+        {
+          "t": "Capturas y resultados de cobertura y carga",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t46",
+        "t47"
+      ]
     },
     {
       "id": "t50",
@@ -1084,7 +1857,20 @@
       "sprint": "sp11",
       "due": "2027-05-19",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Documento completo entregado el 19/05/2027",
+          "d": false
+        },
+        {
+          "t": "Código entregado",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t49"
+      ]
     },
     {
       "id": "t51",
@@ -1102,6 +1888,20 @@
         "RF-BIZ-01",
         "RF-BIZ-02",
         "RF-BIZ-03"
+      ],
+      "checks": [
+        {
+          "t": "Un envío entre dos clientes funciona",
+          "d": false
+        },
+        {
+          "t": "Una petición se puede aceptar o rechazar",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t23",
+        "t31"
       ]
     },
     {
@@ -1116,7 +1916,16 @@
       "sprint": "sp12",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Todas las correcciones resueltas o justificadas",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t50"
+      ]
     },
     {
       "id": "t53",
@@ -1136,6 +1945,19 @@
         "RF-BKO-03",
         "RF-BKO-04",
         "RF-BKO-05"
+      ],
+      "checks": [
+        {
+          "t": "Al menos una función del backoffice terminada y probada",
+          "d": false
+        },
+        {
+          "t": "Lo que no entre queda como trabajo futuro",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t31"
       ]
     },
     {
@@ -1150,7 +1972,24 @@
       "sprint": "sp12",
       "due": "",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Presentación lista",
+          "d": false
+        },
+        {
+          "t": "Demo grabada como plan B",
+          "d": false
+        },
+        {
+          "t": "Dos ensayos cronometrados",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t48"
+      ]
     },
     {
       "id": "t55",
@@ -1164,7 +2003,24 @@
       "sprint": "sp12",
       "due": "2027-06-16",
       "pts": 0,
-      "labels": []
+      "labels": [],
+      "checks": [
+        {
+          "t": "Memoria entregada",
+          "d": false
+        },
+        {
+          "t": "Código entregado",
+          "d": false
+        },
+        {
+          "t": "Presentación entregada",
+          "d": false
+        }
+      ],
+      "deps": [
+        "t52"
+      ]
     },
     {
       "id": "t56",
@@ -1183,7 +2039,23 @@
         "RF-IA-01",
         "RF-MOV-01",
         "RF-AGR-01",
-        "RF-PRO-01"
+        "RF-PRO-01",
+        "RF-KYC-01",
+        "RF-PAG-01",
+        "RF-NOT-05",
+        "RF-DIS-01",
+        "RF-VOZ-01",
+        "RF-DIV-01"
+      ],
+      "checks": [
+        {
+          "t": "Decidir si entra alguna ampliación",
+          "d": false
+        },
+        {
+          "t": "Las demás aparecen como trabajo futuro",
+          "d": false
+        }
       ]
     }
   ]
