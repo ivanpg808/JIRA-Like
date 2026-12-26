@@ -25,7 +25,7 @@ button,select,summary{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mute{color:var(--mute)}.sm{font-size:14px}.num{font-variant-numeric:tabular-nums}
-.key{color:var(--red);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;letter-spacing:.01em}
+.key{flex:none;color:var(--red);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;letter-spacing:.01em}
 .alert{color:var(--red);font-weight:650}
 
 /* franja */
@@ -91,10 +91,10 @@ input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;flex:none}
 .meta .pb{width:44px;display:inline-block;vertical-align:middle;margin-inline-end:6px}
 .tag{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .hot{background:var(--tint);color:var(--red);font-weight:650;border-radius:6px;padding:1px 7px}
-.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:3px;padding-top:4px;font-size:13px;color:var(--mute)}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:4px;border-top:1px solid var(--line);margin-top:3px;padding-top:4px;font-size:13px;color:var(--mute)}
 .ft>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .why{background:var(--tint);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.4}.why b{color:var(--red);font-weight:650;display:block}.why span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.mv .bk{width:auto;padding:0 8px;font-size:13px;font-weight:600}.mv{display:flex;flex:none}.mv button{border:0;background:none;color:var(--mute);width:40px;height:36px;border-radius:8px;font-size:18px}.mv button:hover{background:var(--col);color:var(--ink)}.mv button[disabled]{display:none}
+.mv .bk:last-child{margin-inline-end:5px}.mv .bk{width:auto;padding:0 5px;font-size:13px;font-weight:600}.mv{display:flex;flex:none;margin-inline-end:-10px}.mv button{border:0;background:none;color:var(--mute);width:40px;height:36px;border-radius:8px;font-size:18px}.mv button:hover{background:var(--col);color:var(--ink)}.mv button[disabled]{display:none}
 .empty{color:var(--mute);font-size:14px;padding:10px 4px}
 
 /* paneles */
