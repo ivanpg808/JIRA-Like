@@ -146,6 +146,9 @@ input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;flex:none}
 
 /* ficha */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(620px,100%);max-width:100%;overflow-x:hidden;height:100dvh;max-height:none;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px rgb(0 20 22/.3)}
+#sd{margin:auto;width:min(540px,calc(100% - 24px));height:fit-content;max-height:calc(100dvh - 24px);border-radius:18px;overflow-y:auto;box-shadow:0 20px 60px rgb(0 20 22/.35)}#sd form{min-height:0;display:grid;gap:14px;padding:20px 24px 24px}#sd[open]{animation:none}
+#sdW{min-height:76px!important}#sdL label{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}#sdL label:first-child{border-top:0}#sdL span{flex:1;overflow-wrap:anywhere}#sdL label:has(:disabled){color:var(--mute);cursor:default}
+.sdb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.org{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 dialog::backdrop{background:rgb(4 24 26/.5)}
 dialog form{min-height:100%;display:flex;flex-direction:column}
 dialog fieldset{border:0;margin:0;padding:20px 24px 28px;display:grid;gap:24px;flex:1;align-content:start}
@@ -196,10 +199,11 @@ textarea{resize:vertical;line-height:1.5;field-sizing:content;min-height:120px!i
 <dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate>
   <fieldset id="fs">
     <div class="dh"><div><span class="key" id="dt">Nueva tarea</span></div><button type="button" class="x" id="cancelX" aria-label="Cerrar">×</button></div>
+    <div class="org" id="org" hidden><span id="orgT"></span><button type="button" class="btn sl adds" id="joinBtn">Volver a unir</button></div>
     <label class="f">Título<textarea id="i_title" rows="1" maxlength="140"></textarea></label>
     <div class="seg" id="i_status" role="radiogroup" aria-label="Estado"></div>
     <label class="f">Descripción<textarea id="i_desc" rows="5" placeholder="Qué incluye la tarea y hasta dónde llega"></textarea></label>
-    <section><div class="hd"><h2>Hecho cuando</h2><span class="mute sm" id="ckn"></span></div><div id="cks"></div><button type="button" class="btn sl adds" id="ckAdd">Añadir criterio</button></section>
+    <section><div class="hd"><h2>Hecho cuando</h2><span class="mute sm" id="ckn"></span></div><div id="cks"></div><button type="button" class="btn sl adds" id="ckAdd">Añadir criterio</button> <button type="button" class="btn sl adds" id="ckSplit">Separar lo bloqueado</button></section>
     <section><div class="hd"><h2>Depende de</h2></div><div id="dps"></div><select id="dpAdd" class="adds" aria-label="Añadir dependencia"></select></section>
     <section id="cmSec"><div class="hd"><h2>Comentarios</h2><span class="mute sm" id="cmn"></span></div><div id="cms"></div><div class="adds"><textarea id="cmNew" rows="2" maxlength="4000" aria-label="Comentario nuevo"></textarea><button type="button" class="btn sl" id="cmAdd" style="margin-top:8px">Añadir comentario</button></div></section>
     <div class="g2">
@@ -213,6 +217,14 @@ textarea{resize:vertical;line-height:1.5;field-sizing:content;min-height:120px!i
     <label class="f">Requisitos y etiquetas, separados por comas<input id="i_labels"></label>
   </fieldset>
   <div class="df"><button type="button" class="btn" id="delBtn">Borrar</button><span class="acts"><button type="button" class="btn" id="cancel">Cerrar</button><button class="btn pri" id="saveBtn">Guardar</button></span></div>
+</form></dialog>
+<dialog id="sd" aria-labelledby="sdT"><form id="sf2" novalidate>
+  <div class="dh"><h2 id="sdT">¿Qué está bloqueado?</h2><button type="button" class="x" id="sdX" aria-label="Cerrar">×</button></div>
+  <p class="mute" id="sdP"></p>
+  <div id="sdL"></div>
+  <label class="f">Motivo<textarea id="sdW" rows="2" maxlength="4000" placeholder="¿Qué la bloquea y qué hace falta para seguir?"></textarea></label>
+  <p class="sm" id="sdR" role="status"></p>
+  <div class="sdb"><button type="button" class="btn" id="sdAll">Bloquear toda la tarjeta</button><button class="btn pri" id="sdGo">Separar y bloquear</button></div>
 </form></dialog>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
 
@@ -268,7 +280,28 @@ function move(t,s){if(!t||t.status===s||ro)return;putTask(withSt(t,s));const pen
   else if(s==='doing'&&w.length)flash(`TFG-${t.key} depende de ${w.map(x=>'TFG-'+x.key).join(' y ')}, que aún no está en Hecho.`,()=>putTask(t))}
 function carry(from,to){const a=open(inS(from)),n=sprints.find(s=>s.id===to);a.forEach(t=>putTask({...t,sprint:to}));flash(`${pl(a.length,'tarea')} en ${n.name}.`,()=>a.forEach(putTask))}
 
+const canSplit=t=>!ro&&(t.checks||[]).length>1&&t.checks.some(c=>!c.d);
+const note=x=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:x,at:Date.now()});
+const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),newKey=()=>tasks.reduce((m,x)=>Math.max(m,+x.key||0),0)+1;
+let sp=null;
+function openSplit(t){sp=t.id;const b=t.status==='blocked',last=(t.comments||[]).slice(-1)[0];
+  $('sdP').textContent=`Marca los puntos de TFG-${t.key} que no pueden avanzar. Pasan a una tarjeta nueva en Bloqueado y el resto sigue en TFG-${t.key}.`;
+  $('sdL').innerHTML=t.checks.map((c,i)=>`<label><input type="checkbox" data-i="${i}"${c.d?' checked disabled':''}><span>${esc(c.t)}</span>${c.d?'<span class="sm" style="flex:none">Hecho</span>':''}</label>`).join('');
+  $('sdW').value=b&&last?last.t:'';$('sdAll').hidden=b;splitInfo();$('sd').showModal();($('sdL').querySelector('input:enabled')||$('sdW')).focus()}
+const picked=()=>[...$('sdL').querySelectorAll('input:enabled:checked')].map(e=>+e.dataset.i);
+function splitInfo(){const t=byId(sp),n=picked().length,rest=t.checks.length-n;$('sdGo').disabled=!n||!rest;
+  $('sdR').textContent=!n?'':!rest?'Has marcado todos los puntos: no queda nada que separar'+($('sdAll').hidden?'.':', bloquea la tarjeta entera.'):`Tarjeta nueva: ${pl(n,'punto')}. TFG-${t.key} se queda con ${rest}, ${pl(t.checks.filter(c=>c.d).length,'hecho')}.`}
+function split(t,idx,why){const mine=t.checks.filter((c,i)=>idx.includes(i)),rest=t.checks.filter((c,i)=>!idx.includes(i)),id=newId(),key=newKey();
+  const n={id,key,title:mine.length===1?mine[0].t.slice(0,140):(t.title.slice(0,115)+' (parte separada)'),desc:`Parte de TFG-${t.key}, ${t.title}.`,type:t.type||'task',epic:t.epic,prio:t.prio,sprint:t.sprint||'',due:t.due||'',pts:0,labels:[...(t.labels||[])],deps:[...(t.deps||[])],checks:mine.map(c=>({...c})),comments:why?[note(why)]:[],from:t.id,status:'blocked',prev:'todo',blockedAt:t.status==='blocked'&&t.blockedAt||today()};
+  const back=t.status!=='blocked'?t.status:rest.some(c=>c.d)&&(!t.prev||t.prev==='todo')?'doing':FLOW.includes(t.prev)?t.prev:'doing';
+  const dep=tasks.filter(x=>x.id!==t.id&&(x.deps||[]).includes(t.id)),o=withSt({...t,checks:rest},back);
+  putTask(n);putTask(o);dep.forEach(x=>putTask({...x,deps:[...x.deps,id]}));
+  flash(`TFG-${key} queda bloqueada y TFG-${t.key} sigue en ${lbl(ST,back)}${rest.every(c=>c.d)?', con todo lo suyo hecho':''}.`,()=>{putTask(t);dep.forEach(x=>putTask({...byId(x.id),deps:x.deps}));const k=byId(id);if(k)delTask(k)})}
+function join(k){const t=byId(k.from);if(!t)return;const dep=tasks.filter(x=>(x.deps||[]).includes(k.id)),o={...t,checks:[...(t.checks||[]),...(k.checks||[])],comments:[...(t.comments||[]),...(k.comments||[])].sort((a,b)=>a.at-b.at)};
+  putTask(t.status==='done'&&o.checks.some(c=>!c.d)?withSt(o,'doing'):o);dep.forEach(x=>putTask({...x,deps:[...new Set(x.deps.map(d=>d===k.id?t.id:d))].filter(d=>d!==x.id)}));const kids=tasks.filter(x=>x.from===k.id);kids.forEach(x=>putTask({...x,from:t.id}));delTask(k);
+  flash(`TFG-${k.key} vuelve a formar parte de TFG-${t.key}.`,()=>{putTask(k);putTask(t);dep.forEach(putTask);kids.forEach(putTask)})}
 function block(t){if(!t||ro)return;if(t.status==='blocked'){const b=FLOW.includes(t.prev)?t.prev:'doing';move(t,b);flash(`TFG-${t.key} vuelve a ${lbl(ST,b)}.`,()=>putTask(t));return}
+  if(canSplit(t)){openSplit(t);return}
   move(t,'blocked');openForm(byId(t.id));$('cmNew').placeholder='¿Qué la bloquea y qué hace falta para seguir?';$('cmNew').focus();$('cmSec').scrollIntoView({block:'center'})}
 
 async function useLocal(){if(mode!=='loading')return;mode='local';
@@ -302,12 +335,12 @@ function matches(t){const s=$('q').value.trim().toLowerCase(),e=$('fe').value,p=
 
 /* ---------- vistas ---------- */
 const intro=t=>String(t.desc||'').split(/\n?Hecho cuando:/)[0];
-function card(t){const n=today(),late=t.due&&t.due<n&&t.status!=='done',si=FLOW.indexOf(t.status),nm=i=>lbl(ST,FLOW[i]),bl=t.status==='blocked',cm=t.comments||[],lc=cm[cm.length-1],ck=t.checks||[],cd=ck.filter(c=>c.d).length,w=t.status==='done'?[]:waits(t),lb=t.labels||[];
+function card(t){const n=today(),late=t.due&&t.due<n&&t.status!=='done',si=FLOW.indexOf(t.status),nm=i=>lbl(ST,FLOW[i]),bl=t.status==='blocked',cm=t.comments||[],lc=cm[cm.length-1],ck=t.checks||[],cd=ck.filter(c=>c.d).length,w=t.status==='done'?[]:waits(t),ks=tasks.filter(x=>x.from===t.id&&x.status!=='done'),og=t.from&&byId(t.from),lb=t.labels||[];
   return `<article class="card" draggable="${!ro}" data-id="${esc(t.id)}"><div class="chd">${epi(t.epic,1)}<span class="key">TFG-${esc(t.key)}</span></div>
   <button class="t" data-open="${esc(t.id)}" data-fk="o${esc(t.id)}">${esc(t.title)}</button>${intro(t)?`<p class="d">${esc(intro(t))}</p>`:''}
   ${bl?`<p class="why"><b>Bloqueada${t.blockedAt?' el '+esc(fmt(t.blockedAt)):''}</b>${lc?`<span>${esc(lc.t)}</span>`:''}</p>`:''}
-  <div class="meta">${t.prio==='p1'?'<span class="hot">Prioridad alta</span>':t.prio==='p3'?'<span>Prioridad baja</span>':''}${t.due?`<span class="${late?'hot':''}">${late?'Venció el ':'Para el '}${esc(fmt(t.due))}</span>`:''}${ck.length?`<span class="tag num" title="Criterios de «Hecho cuando»">${pb(cd,ck.length)}${cd} de ${ck.length}</span>`:''}${cm.length?`<span>${pl(cm.length,'comentario')}</span>`:''}${t.pts?`<span>${esc(t.pts)} pts</span>`:''}${w.length?`<span class="${t.status==='todo'?'':'hot'}">Espera a ${w.map(x=>'TFG-'+esc(x.key)).join(', ')}</span>`:''}</div>
-  <div class="ft"><span title="${esc(lb.join(', '))}">${esc(lb[0]||'')}${lb.length>1?` y ${lb.length-1} más`:''}</span><span class="mv">${t.status==='done'?'':`<button class="bk" data-bk="${esc(t.id)}" data-fk="b${esc(t.id)}" aria-label="${bl?'Desbloquear':'Bloquear'} TFG-${esc(t.key)}">${bl?'Desbloquear':'Bloquear'}</button>`}${bl?'':`<button data-mv="-1" data-id="${esc(t.id)}" data-fk="l${esc(t.id)}" aria-label="Mover TFG-${esc(t.key)} a ${esc(nm(si-1))}"${si<=0?' disabled':''}>←</button><button data-mv="1" data-id="${esc(t.id)}" data-fk="r${esc(t.id)}" aria-label="Mover TFG-${esc(t.key)} a ${esc(nm(si+1))}"${si>=3?' disabled':''}>→</button>`}</span></div></article>`}
+  <div class="meta">${t.prio==='p1'?'<span class="hot">Prioridad alta</span>':t.prio==='p3'?'<span>Prioridad baja</span>':''}${t.due?`<span class="${late?'hot':''}">${late?'Venció el ':'Para el '}${esc(fmt(t.due))}</span>`:''}${ck.length?`<span class="tag num" title="Criterios de «Hecho cuando»">${pb(cd,ck.length)}${cd} de ${ck.length}</span>`:''}${cm.length?`<span>${pl(cm.length,'comentario')}</span>`:''}${og?`<span>Separada de TFG-${esc(og.key)}</span>`:''}${ks.length?`<span>Parte en ${ks.map(x=>'TFG-'+esc(x.key)).join(', ')}</span>`:''}${t.pts?`<span>${esc(t.pts)} pts</span>`:''}${w.length?`<span class="${t.status==='todo'?'':'hot'}">Espera a ${w.map(x=>'TFG-'+esc(x.key)).join(', ')}</span>`:''}</div>
+  <div class="ft"><span title="${esc(lb.join(', '))}">${esc(lb[0]||'')}${lb.length>1?` y ${lb.length-1} más`:''}</span><span class="mv">${t.status==='done'?'':`<button class="bk" data-bk="${esc(t.id)}" data-fk="b${esc(t.id)}" aria-label="${bl?'Desbloquear':'Bloquear'} TFG-${esc(t.key)}">${bl?'Desbloquear':'Bloquear'}</button>`}${bl&&canSplit(t)?`<button class="bk" data-spl="${esc(t.id)}" aria-label="Separar la parte bloqueada de TFG-${esc(t.key)}">Separar</button>`:''}${bl?'':`<button data-mv="-1" data-id="${esc(t.id)}" data-fk="l${esc(t.id)}" aria-label="Mover TFG-${esc(t.key)} a ${esc(nm(si-1))}"${si<=0?' disabled':''}>←</button><button data-mv="1" data-id="${esc(t.id)}" data-fk="r${esc(t.id)}" aria-label="Mover TFG-${esc(t.key)} a ${esc(nm(si+1))}"${si>=3?' disabled':''}>→</button>`}</span></div></article>`}
 const EMPTY={todo:'Nada pendiente aquí.',doing:'Nada en curso. Arrastra una tarea o usa su flecha →.',blocked:'Lo que no puede avanzar hasta que algo se resuelva.',review:'Lo que esté a falta de comprobar.',done:'Aquí se acumula lo terminado.'};
 function vTablero(){const a=tasks.filter(t=>(cur==='all'||t.sprint===cur)&&matches(t)),o={p1:0,p2:1,p3:2};
   return `<section class="board" data-keep="board">${ST.map(([k,n])=>{const c=a.filter(t=>t.status===k).sort((x,y)=>o[x.prio]-o[y.prio]||(x.due||'9').localeCompare(y.due||'9')||x.key-y.key);return `<div class="col" data-st="${k}"><h2>${dot(k)}${n}<b class="num">${c.length}</b></h2>${c.map(card).join('')||`<p class="empty">${EMPTY[k]}</p>`}</div>`}).join('')}</section>`}
@@ -396,7 +429,7 @@ function render(){if(mode==='loading')return;const v=view(),l=sl(),act=document.
   chartRO.disconnect();$('view').innerHTML={resumen:vResumen,tablero:vTablero,cronograma:vCrono,backlog:vBacklog,requisitos:vReq}[v]();
   document.querySelectorAll('[data-keep]').forEach(e=>{if(keep[e.dataset.keep])e.scrollLeft=keep[e.dataset.keep]});
   if($('chart')){chartRO.observe($('chart'));chart()}
-  if(fk&&!$('dlg').open)document.querySelector(`[data-fk="${CSS.escape(fk)}"]`)?.focus({preventScroll:true})}
+  if(fk&&!$('dlg').open&&!$('sd').open)document.querySelector(`[data-fk="${CSS.escape(fk)}"]`)?.focus({preventScroll:true})}
 function showCur(){const n=document.querySelector('nav a.on');if(n)n.parentNode.scrollLeft=n.offsetLeft-60;const b=$('strip').querySelector('.on');if(b)$('strip').scrollLeft=b.offsetLeft-$('strip').clientWidth/2+40}
 
 /* ---------- ficha ---------- */
@@ -416,7 +449,7 @@ function openForm(t,pre){editing=t||null;dirty=false;const v=t||{title:'',desc:'
   $('dt').textContent=t?'TFG-'+t.key:'Nueva tarea';$('i_epic').innerHTML=opts(EP.map(e=>[e[0],e[1]]));$('i_sprint').innerHTML='<option value="">Sin sprint</option>'+opts(sl().map(s=>[s.id,s.name+(s.hito?', '+hname(s.hito):'')]));
   for(const k of['title','desc','type','prio','epic','sprint','due','pts'])$('i_'+k).value=v[k]||'';
   if((v.checks||[]).length)$('i_desc').value=intro(v).trim();$('form').elements.st.value=v.status;$('i_labels').value=(v.labels||[]).join(', ');dr={checks:(v.checks||[]).map(c=>({...c})),deps:[...(v.deps||[])],comments:[...(v.comments||[])]};cmEd=null;$('cmNew').value='';$('cmNew').placeholder='Apunta aquí lo que quieras recordar';drawer();comms();
-  $('delBtn').style.visibility=t?'':'hidden';$('delBtn').textContent='Borrar';$('cancel').textContent='Cerrar';$('dlg').showModal();$('dlg').scrollTop=0;if(!t)$('i_title').focus();else $('cancelX').focus()}
+  const og=t?.from&&byId(t.from);$('org').hidden=!og;if(og)$('orgT').textContent=`Separada de TFG-${og.key}, ${og.title}`;$('ckSplit').hidden=!(t&&t.status!=='done'&&canSplit(t));$('joinBtn').textContent='Volver a unir';$('delBtn').style.visibility=t?'':'hidden';$('delBtn').textContent='Borrar';$('cancel').textContent='Cerrar';$('dlg').showModal();$('dlg').scrollTop=0;if(!t)$('i_title').focus();else $('cancelX').focus()}
 const shut=()=>{if((dirty||$('cmNew').value.trim())&&!ro&&$('cancel').textContent!=='¿Descartar cambios?'){$('cancel').textContent='¿Descartar cambios?';return}$('dlg').close();editing=null;dirty=false;render()};
 $('cmAdd').addEventListener('click',()=>{if(newComm())saveComms();$('cmNew').focus()});
 $('cmNew').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('cmAdd').click()}});
@@ -430,11 +463,18 @@ const addCk=()=>{dr.checks.push({t:'',d:false});dirty=true;drawer();$('cks').que
 $('ckAdd').addEventListener('click',addCk);
 $('form').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.dataset.ct!==undefined){e.preventDefault();addCk()}else if(e.target.id==='i_title')e.preventDefault()});
 $('form').addEventListener('submit',e=>{e.preventDefault();if(ro)return;const title=$('i_title').value.trim();if(!title){$('i_title').focus();$('i_title').placeholder='Ponle un título para guardarla';return}
-  let t={...(editing?byId(editing.id)||editing:{id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),key:tasks.reduce((m,x)=>Math.max(m,+x.key||0),0)+1,status:'todo'})};
+  let t={...(editing?byId(editing.id)||editing:{id:newId(),key:newKey(),status:'todo'})};
   t=withSt(t,$('form').elements.st.value);for(const k of['desc','type','prio','epic','sprint','due'])t[k]=$('i_'+k).value.trim();
   t.title=title;t.pts=+$('i_pts').value||0;t.labels=$('i_labels').value.split(',').map(s=>s.trim()).filter(Boolean);t.checks=dr.checks.map(c=>({t:c.t.trim(),d:!!c.d})).filter(c=>c.t);t.deps=[...dr.deps];endEdit();newComm();t.comments=dr.comments;
   dirty=false;const isNew=!editing;shut();putTask(t);if(isNew)flash(`TFG-${t.key} creada.`)});
 $('delBtn').addEventListener('click',()=>{if($('delBtn').textContent==='Borrar'){$('delBtn').textContent='¿Borrar del todo?';return}const t=byId(editing.id)||editing;dirty=false;$('cmNew').value='';shut();delTask(t);flash(`TFG-${t.key} borrada.`,()=>putTask(t))});
+const leave=()=>{const t=editing&&byId(editing.id);shut();return $('dlg').open?null:t};
+$('ckSplit').addEventListener('click',()=>{const t=leave();if(t&&canSplit(t))openSplit(t)});
+$('joinBtn').addEventListener('click',()=>{const t=leave();if(t)join(t)});
+$('sdL').addEventListener('change',splitInfo);$('sdX').addEventListener('click',()=>$('sd').close());
+$('sd').addEventListener('mousedown',e=>{if(e.target===$('sd')&&!$('sdW').value.trim()&&!picked().length)$('sd').close()});
+$('sf2').addEventListener('submit',e=>{e.preventDefault();const t=byId(sp),i=picked();if(!t||!i.length||i.length===t.checks.length)return;$('sd').close();split(t,i,$('sdW').value.trim())});
+$('sdAll').addEventListener('click',()=>{const t=byId(sp),w=$('sdW').value.trim();$('sd').close();if(!t)return;putTask({...withSt(t,'blocked'),comments:[...(t.comments||[]),...(w?[note(w)]:[])]});flash(`TFG-${t.key} bloqueada.`,()=>putTask(t))});
 $('cancel').addEventListener('click',shut);$('cancelX').addEventListener('click',shut);
 $('dlg').addEventListener('cancel',e=>{e.preventDefault();shut()});$('dlg').addEventListener('mousedown',e=>{if(e.target===$('dlg'))shut()});
 let tt;function flash(m,u){undoFn=u||null;$('tmsg').textContent=m;$('undo').style.display=u?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),8000)}
@@ -442,7 +482,7 @@ $('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').cl
 
 /* ---------- eventos ---------- */
 $('newBtn').addEventListener('click',()=>openForm());
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('dlg').open||mode==='loading'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='n'&&!ro){e.preventDefault();openForm()}if(e.key==='/'&&!$('filters').hidden){e.preventDefault();$('q').focus()}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('dlg').open||$('sd').open||mode==='loading'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='n'&&!ro){e.preventDefault();openForm()}if(e.key==='/'&&!$('filters').hidden){e.preventDefault();$('q').focus()}});
 (async()=>{try{mcp=await window.claude?.use('mcp')}catch(e){mcp=null}if(!mcp)return;
   try{const l=await mcp.listTools(CCR),s=(l.servers||[]).find(x=>x.server===CCR);if(s&&s.tools.some(t=>t.name==='fire_trigger'))$('pubBtn').hidden=false}catch(e){}})();
 const PUBERR={needs_reauth:'Vuelve a conectar Claude Code en claude.ai, Ajustes → Conectores.',server_not_connected:'Añade el conector de Claude Code en claude.ai, Ajustes → Conectores.',approval_required:'Hace falta tu permiso: pulsa Publicar otra vez y acepta.',not_in_manifest:'El permiso para publicar está desactivado en esta página.',blocked_by_policy:'Publicar no está disponible para tu cuenta.',server_unavailable:'No se sabe si se envió. Mira GitHub antes de volver a publicar.',upstream_error:'No se sabe si se envió. Mira GitHub antes de volver a publicar.'};
@@ -465,7 +505,8 @@ const V=$('view');
 V.addEventListener('click',e=>{const c=k=>e.target.closest(`[data-${k}]`);let x;
   if(x=c('open'))openForm(byId(x.dataset.open));
   else if(x=c('mv')){const t=byId(x.dataset.id),i=FLOW.indexOf(t.status)+ +x.dataset.mv;if(FLOW[i])move(t,FLOW[i])}
-  else if(x=c('bk'))block(byId(x.dataset.bk))
+  else if(x=c('bk'))block(byId(x.dataset.bk));
+  else if(x=c('spl'))openSplit(byId(x.dataset.spl))
   else if(x=c('carry')){if(!x.dataset.ok){x.dataset.ok=1;x.textContent='¿Pasarlas? Pulsa otra vez';return}carry(x.dataset.carry,x.dataset.to)}
   else if(x=c('dels')){if(!x.dataset.ok){x.dataset.ok=1;x.textContent='¿Quitarlo? Pulsa otra vez';return}delSprint(x.dataset.dels)}
   else if(x=c('cell')){cur=x.dataset.cell;$('q').value=$('fp').value='';$('fe').value=x.dataset.ep;location.hash='tablero'}

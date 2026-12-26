@@ -9,7 +9,7 @@ Tablero de tareas tipo JIRA para organizar el TFG (aplicación bancaria).
 - **Cronograma** de epics por sprint, con las entregas marcadas.
 - **Backlog** por sprints, para cambiar el estado o el sprint de cada tarea y pasar las pendientes al siguiente.
 - **Requisitos**: qué tarjeta cubre cada requisito de la especificación (`data/requisitos.json`) y cuáles no tienen ninguna.
-- Cada tarjeta tiene comentarios con fecha y un botón para bloquearla y desbloquearla. Los comentarios son privados: no se publican en GitHub.
+- Cada tarjeta tiene comentarios con fecha y un botón para bloquearla y desbloquearla. Si solo está bloqueada una parte, esos criterios se pueden separar en otra tarjeta y volver a unir después. Los comentarios son privados: no se publican en GitHub.
 - También tiene descripción, criterios de «Hecho cuando» que se pueden marcar, dependencias, epic, prioridad, fecha límite, puntos y etiquetas.
 
 ## Cómo usarlo
